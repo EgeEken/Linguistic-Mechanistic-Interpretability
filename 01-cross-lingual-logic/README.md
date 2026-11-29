@@ -42,6 +42,10 @@ H3: Patches of a premise change downstream conclusions as expected when the rema
 
 A successful patch at the final answer position alone would be fairly uninteresting, since it could just be copying the answer. Even successful premise transfer would show shared usable information, not necessarily identical full reasoning circuits.
 
+## Running the experiment
+
+[Setup, test commands and result files](RUN.md). Start with the smoke run, then the 1.7B pilot. The initial implementation covers the generated benchmark and residual-stream patching; ProofWriter and finer circuit analysis are follow-up experiments.
+
 ## Relevant papers
 
 - [Dumas et al. (ACL 2025), Separating Tongue from Thought](https://aclanthology.org/2025.acl-long.1536/): concept and language can be manipulated separately via activation patching in translation tasks.
