@@ -1,0 +1,41 @@
+# AGENTS.md
+
+## Scope and workflow
+
+- Apply these instructions repo-wide. Read the study README before work.
+- Use `main` directly. Do not create branches or PRs unless requested. Commit/push only with user authorization.
+- Current phase: research planning. Do not implement experiments until requested.
+- Keep public READMEs short. Include research questions, methods, hypotheses, evidence and references. Keep tooling, commands and agent handoffs here.
+- Add study-level AGENTS.md only for instructions specific to that study.
+- Use ASD-STE100-inspired English for agent documentation: short sentences, active voice, one action per instruction, consistent terms. Keep technical names and exact identifiers. No filler.
+- Make focused changes. Prefer simple code. Avoid speculative abstractions, redundant fallbacks and unnecessary comments.
+
+## Environment
+
+- One root `pyproject.toml` and `uv.lock`. Use [uv](https://docs.astral.sh/uv/guides/integration/pytorch/). Python 3.11 initially; verify dependency compatibility before locking.
+- Use CUDA PyTorch and [Transformers](https://huggingface.co/docs/transformers/). Start with native forward hooks. Use [NNsight](https://nnsight.net/) if it simplifies interventions.
+- Use [TransformerLens](https://github.com/TransformerLensOrg/TransformerLens) only after model support and logit parity checks.
+- Use HF Datasets for dataset I/O; SymPy for entailment; NumPy, scikit-learn and Matplotlib for analysis. Add dependencies when needed.
+- No model finetuning in initial studies. Use [PEFT](https://huggingface.co/docs/peft/) only for an explicit adaptation experiment.
+- Target RTX 3070 Ti Laptop GPU (8 GB VRAM), 32 GB RAM. Load one model at a time. Prefer BF16/FP16, short prompts and inference mode. Cache selected activations on CPU. Avoid quantization unless necessary; report it separately.
+
+## Model selection
+
+- Initial candidates: Qwen/Qwen3-1.7B-Base, Qwen/Qwen3-0.6B-Base, Qwen/Qwen3.5-0.8B-Base, Qwen/Qwen3.5-2B-Base. Choice provisional.
+- Qwen3 uses standard GQA transformer blocks. Qwen3.5 uses hybrid Gated DeltaNet and gated full attention (3:1). Residual patching remains feasible; attention-head analysis and state/cache interventions need architecture-specific checks.
+- [Qwen-Scope](https://huggingface.co/collections/Qwen/qwen-scope) provides pretrained residual-stream SAEs for Qwen3-1.7B-Base. Use only if feature-level work is justified.
+- Pilot baseline competence, speed, VRAM and no-op hook parity on all candidate models before fixing the primary checkpoint. Use identical logical instances and equivalent prompts. Record base vs post-trained status. Do not select by desired patching result.
+- Sources: [Qwen3-1.7B-Base](https://huggingface.co/Qwen/Qwen3-1.7B-Base), [Qwen3.5-0.8B-Base](https://huggingface.co/Qwen/Qwen3.5-0.8B-Base), [Qwen3.5-2B-Base](https://huggingface.co/Qwen/Qwen3.5-2B-Base).
+
+## Experiment protocol
+
+- Use a canonical logical instance ID. Keep EN/FR/TR and symbolic variants together in every split. Verify ground truth independently of model outputs. Manually check templates.
+- Keep entailment, contradiction and unknown distinct. Counterbalance answer labels. Check tokenization in context.
+- Establish task competence before causal analysis. Report all-instance accuracy and selection criteria for intervention subsets.
+- Align semantic positions. Patch premises before downstream rules/questions when testing inference. Use within-language, unrelated, same-answer and norm-matched controls. Verify identity/no-op patches.
+- Report raw logit differences and normalized recovery. Aggregate before normalization. Flag near-zero denominators. Bootstrap paired instances, not translations.
+- Separate probe evidence from causal evidence. Do not infer identical circuits from shared information. Do not infer pretraining causality from unmatched models.
+- Set thresholds, exclusion rules and analysis choices on development data before held-out evaluation.
+- Record model revision, dataset seed, prompt/template version, library versions, dtype, hardware and intervention settings. Save per-example metrics and aggregate results. Keep large weights/caches outside Git.
+- Reuse dataset and evaluation code between studies when a real shared need exists. Start with Study 1.
+- Run small tests before full sweeps. Report failures, null results and untested claims. Keep handoff notes factual: status, changed files, evidence, next step.
