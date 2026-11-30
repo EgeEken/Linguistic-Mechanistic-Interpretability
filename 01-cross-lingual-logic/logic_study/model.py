@@ -16,8 +16,10 @@ class Runner:
             raise ValueError("Tokenizer needs a pad or EOS token")
         self.label_ids = []
         for label in LABELS:
-            ids = tokenizer.encode(" " + label, add_special_tokens=False)
-            if len(ids) != 1:
+            anchor = tokenizer.encode("Answer:", add_special_tokens=False)
+            full = tokenizer.encode("Answer: " + label, add_special_tokens=False)
+            ids = full[len(anchor):]
+            if full[:len(anchor)] != anchor or len(ids) != 1:
                 raise ValueError(f"Answer {label} is not a single token")
             self.label_ids.append(ids[0])
         if len(set(self.label_ids)) != len(LABELS):
@@ -32,8 +34,8 @@ class Runner:
             name, revision=revision, dtype=getattr(torch, dtype),
             attn_implementation="sdpa",
         )
-        if model.config.model_type != "qwen3":
-            raise ValueError("This runner supports dense Qwen3 only")
+        if model.config.model_type not in ("qwen3", "llama", "mistral"):
+            raise ValueError("Unsupported decoder architecture")
         return cls(model.to(device), tokenizer, device)
 
     def prepare(self, row):
@@ -45,7 +47,30 @@ class Runner:
         for label, label_id in zip(LABELS, self.label_ids):
             if encode(row["prompt"] + " " + label, add_special_tokens=False) != ids + [label_id]:
                 raise ValueError(f"Unstable answer boundary: {row['id']} {row['language']} {label}")
-        return {**row, "ids": ids, "position": len(prefix) - 1}
+        prepared = {**row, "ids": ids, "position": len(prefix) - 1}
+        if "word_span" in row:
+            offsets = self.tokenizer(row["prompt"], add_special_tokens=False, return_offsets_mapping=True)["offset_mapping"]
+            start, end = row["word_span"]
+            word_positions = [i for i, (a, b) in enumerate(offsets) if a < end and b > start]
+            if not word_positions:
+                raise ValueError("No token overlaps the annotated word")
+            prepared["word_tokens"] = len(word_positions)
+            focus = word_positions[-1]
+            if row.get("marker_span"):
+                start, end = row["marker_span"]
+                overlap = [(a, b) for a, b in offsets if a < end and b > start]
+                prepared["marker_tokens"] = len(overlap)
+                prepared["marker_crossing"] = int(any(a < start < b or a < end < b for a, b in overlap))
+                prepared["marker_aligned"] = int(bool(overlap) and not prepared["marker_crossing"])
+                marker_positions = [i for i, (a, b) in enumerate(offsets) if a < end and b > start]
+                if not marker_positions:
+                    raise ValueError("No token overlaps the annotated marker")
+                focus = marker_positions[-1]
+            if row.get("position_mode") == "focus":
+                if focus >= len(prefix):
+                    raise ValueError("Focus position outside premise")
+                prepared["position"] = focus
+        return prepared
 
     @torch.inference_mode()
     def forward(self, items, capture=(), patch_layer=None, replacements=None):

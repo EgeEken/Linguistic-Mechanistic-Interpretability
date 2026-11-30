@@ -4,7 +4,7 @@
 
 - Apply these instructions repo-wide. Read the study README before work.
 - Use `main` directly. Do not create branches or PRs unless requested. Commit/push only with user authorization.
-- Current phase: Study 1 implementation. Do not start Studies 2–4 until requested.
+- Current phase: all four studies implemented as initial experiment pipelines. Run smoke tests before interpreting results.
 - Keep public READMEs short. Include research questions, methods, hypotheses, evidence and references. Keep internal tooling decisions and agent handoffs here. Put user-facing execution commands in the study run guide.
 - Add study-level AGENTS.md only for instructions specific to that study.
 - Use ASD-STE100-inspired English for agent documentation: short sentences, active voice, one action per instruction, consistent terms. Keep technical names and exact identifiers. No filler.
@@ -15,13 +15,13 @@
 - One root `pyproject.toml`. Generate `uv.lock` via `uv sync`; commit the lockfile after resolution and validation. Use [uv](https://docs.astral.sh/uv/guides/integration/pytorch/). Python 3.11 initially; verify dependency compatibility before locking.
 - Use CUDA PyTorch and [Transformers](https://huggingface.co/docs/transformers/). Start with native forward hooks. Use [NNsight](https://nnsight.net/) if it simplifies interventions.
 - Use [TransformerLens](https://github.com/TransformerLensOrg/TransformerLens) only after model support and logit parity checks.
-- Study 1 uses JSON/CSV, exhaustive truth tables, NumPy and Matplotlib. Add HF Datasets, SymPy or scikit-learn only when needed.
+- Use JSON/CSV, exhaustive truth tables, NumPy, Matplotlib and scikit-learn. Use wordfreq for external word-frequency proxies.
 - No model finetuning in initial studies. Use [PEFT](https://huggingface.co/docs/peft/) only for an explicit adaptation experiment.
 - Target RTX 3070 Ti Laptop GPU (8 GB VRAM), 32 GB RAM. Load one model at a time. Prefer BF16/FP16, short prompts and inference mode. Cache selected activations on CPU. Avoid quantization unless necessary; report it separately.
 
 ## Model selection
 
-- Study 1: Qwen/Qwen3-1.7B-Base primary; Qwen/Qwen3-0.6B-Base smoke and scale comparison. User chose dense Qwen3.
+- Primary: Qwen/Qwen3-1.7B-Base. Smoke: Qwen/Qwen3-0.6B-Base. Study 2/4 also use Kumru (Mistral) and Study 4 CroissantLLM (Llama). Never interchange states between models.
 - Qwen3 uses standard GQA transformer blocks. Qwen3.5 uses hybrid Gated DeltaNet and gated full attention (3:1). Residual patching remains feasible; attention-head analysis and state/cache interventions need architecture-specific checks.
 - [Qwen-Scope](https://huggingface.co/collections/Qwen/qwen-scope) provides pretrained residual-stream SAEs for Qwen3-1.7B-Base. Use only if feature-level work is justified.
 - Check baseline competence and no-op hook parity before interpreting interventions. Use identical logical instances and equivalent prompts. Record base vs post-trained status. Do not select by desired patching result.
@@ -37,5 +37,5 @@
 - Separate probe evidence from causal evidence. Do not infer identical circuits from shared information. Do not infer pretraining causality from unmatched models.
 - Set thresholds, exclusion rules and analysis choices on development data before held-out evaluation.
 - Record model revision, dataset seed, prompt/template version, library versions, dtype, hardware and intervention settings. Save per-example metrics and aggregate results. Keep large weights/caches outside Git.
-- Reuse dataset and evaluation code between studies when a real shared need exists. Start with Study 1.
+- Reuse Study 1's runner and patching engine. Shared CLI/probes/analysis live in research_shared. Keep separate run directories per study, model and config.
 - Run small tests before full sweeps. Report failures, null results and untested claims. Keep handoff notes factual: status, changed files, evidence, next step.

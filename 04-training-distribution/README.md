@@ -31,7 +31,11 @@ The first two are comparative hypotheses. Only H3 actually tests the effect of t
 - Run language ID probes and cross-lingual representational similarity with content and templates held out. Then run the logic/negation patching from Studies [1](../01-cross-lingual-logic/) and [2](../02-negation-and-morphology/) within each model. Do not patch raw activations across different models.
 - Examine CroissantLLM's intermediate checkpoints, and check whether its released alternative training mixtures offer sufficiently matched comparisons.
 
-Comparing independently trained models is a useful first experiment but not enough to separate language distribution from architecture, tokenizer, scale, training budget and corpus quality. For a more controlled experiment, train small transformers from identical initializations with a shared tokenizer and equal token budgets, varying the EN/TR (or EN/FR) proportions of parallel data. Use multiple seeds and held-out tasks. Matched LoRA adaptation via PEFT could be a cheaper preliminary test, though it would only tell us about finetuning effects, not pretraining.
+The initial code also includes a controlled synthetic language-mixture experiment with small Qwen3 models and a shared word-level vocabulary. Comparing independently trained models is a useful first experiment but not enough to separate language distribution from architecture, tokenizer, scale, training budget and corpus quality. For a more controlled experiment, train small transformers from identical initializations with a shared tokenizer and equal token budgets, varying the EN/TR (or EN/FR) proportions of parallel data. Use multiple seeds and held-out tasks. Matched LoRA adaptation via PEFT could be a cheaper preliminary test, though it would only tell us about finetuning effects, not pretraining.
+
+## Running the experiment
+
+[Setup, run commands and output files](RUN.md). No experimental results yet.
 
 ## Relevant papers
 

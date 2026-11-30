@@ -7,6 +7,9 @@ dependencies = [
     "transformers==4.57.6",
     "numpy>=1.26,<3",
     "matplotlib>=3.8,<4",
+    "scikit-learn>=1.5,<2",
+    "wordfreq>=3.1,<4",
+    "sentencepiece>=0.2,<1",
 ]
 
 [dependency-groups]
@@ -26,5 +29,5 @@ url = "https://download.pytorch.org/whl/cu128"
 explicit = true
 
 [tool.pytest.ini_options]
-testpaths = ["01-cross-lingual-logic/tests"]
-pythonpath = ["01-cross-lingual-logic"]
+testpaths = ["01-cross-lingual-logic/tests", "02-negation-and-morphology/tests", "03-symbolic-reasoning/tests", "04-training-distribution/tests", "research_shared/tests"]
+pythonpath = [".", "01-cross-lingual-logic", "02-negation-and-morphology", "03-symbolic-reasoning", "04-training-distribution"]

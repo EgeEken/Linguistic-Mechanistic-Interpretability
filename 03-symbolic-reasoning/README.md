@@ -35,6 +35,10 @@ H3: Patching an intermediate symbolic premise into a natural language problem ch
 
 There is already work on abstract activation spaces for reasoning, so the main contribution here would be a direct bidirectional interchange test between symbolic and natural language premises, including Turkish. Shared representations would not prove that the model literally manipulates formal symbols internally.
 
+## Running the experiment
+
+[Setup, run commands and output files](RUN.md). No experimental results yet.
+
 ## Relevant papers
 
 - [Maraia et al. (EMNLP 2026), Abstract Activation Spaces for Content-Invariant Reasoning in Large Language Models](https://aclanthology.org/2026.emnlp-main.2168/): uses abstract syllogisms to learn activation transformations that reduce content-driven reasoning errors. Probably the closest prior work; the direct premise transfer experiment needs to be distinct from this.

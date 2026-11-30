@@ -11,4 +11,4 @@ The main thing i want to examine is whether an LLM does the same computation whe
 3. [Natural language vs symbolic reasoning](03-symbolic-reasoning/): Can we transfer intermediate logical information between natural language and symbolic notation?
 4. [Training distribution and latent language](04-training-distribution/): How dependent are these internal representations on the distribution of languages in training?
 
-These are all planned experiments, no results yet. The first study will also provide much of the dataset and evaluation infrastructure for the others.
+Initial experiment pipelines are available for all four studies, no results yet. The first study provides much of the dataset and evaluation infrastructure for the others.

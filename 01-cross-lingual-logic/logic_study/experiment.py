@@ -43,15 +43,16 @@ def get_runner(args, revision=None):
     return Runner.load(args.model, revision or args.revision, device, dtype), dtype
 
 
-def baseline(args, dataset, directory):
+def baseline(args, dataset, directory, row_builder=rows, formats=LANGUAGES):
     runner, dtype = get_runner(args)
-    items = [runner.prepare(row) for row in rows(dataset)]
+    items = [runner.prepare(row) for row in row_builder(dataset) if row['language'] in formats]
     records = []
     for i, batch in enumerate(batches(items, args.batch_size)):
         logits, _ = runner.forward(batch)
         for item, scores in zip(batch, logits.tolist()):
             records.append({
                 **{k: item[k] for k in ("id", "split", "family", "variant", "language", "condition", "answer", "outcome")},
+                **{k: item[k] for k in ("fact", "predicate", "tense", "word", "word_tokens", "marker_tokens", "marker_aligned", "marker_crossing", "frequency") if k in item},
                 "logits": scores, "prediction": LABELS[int(np.argmax(scores))],
                 "tokens": len(item["ids"]), "prefix_tokens": item["position"] + 1,
             })
@@ -64,17 +65,17 @@ def baseline(args, dataset, directory):
         "hardware": torch.cuda.get_device_name(runner.device) if runner.device.type == "cuda" else str(runner.device),
         "versions": {x: importlib.metadata.version(x) for x in ("torch", "transformers", "numpy")},
         "n_layers": len(runner.layers), "label_ids": runner.label_ids,
-        "batch_size": args.batch_size,
+        "batch_size": args.batch_size, "formats": list(formats),
     }
     write_json(directory / "baseline.json", {"meta": meta, "records": records})
-    for lang in LANGUAGES:
+    for lang in formats:
         for split in ("dev", "test"):
             subset = [r for r in records if r["language"] == lang and r["split"] == split]
             print(f"{split} {lang}: {np.mean([correct(r) for r in subset]):.1%} ({len(subset)} prompts)")
     return meta
 
 
-def select_cases(records, selection, limit, seed):
+def select_cases(records, selection, limit, seed, formats=LANGUAGES, paired=False):
     groups = defaultdict(list)
     for row in records:
         if row["split"] == "test":
@@ -82,11 +83,13 @@ def select_cases(records, selection, limit, seed):
     by_id = defaultdict(list)
     eligible = 0
     for case, group in groups.items():
-        if len(group) != 6:
+        if {(r["language"], r["condition"]) for r in group} != {(f, c) for f in formats for c in ("clean", "corrupt")} or len(group) != 2 * len(formats):
             raise ValueError(f"Incomplete language/condition group: {case}")
         if selection == "all" or all(correct(r) for r in group):
             by_id[case[0]].append(case)
             eligible += 1
+    if paired:
+        by_id = {k: v for k, v in by_id.items() if {x[1] for x in v} == {0, 1}}
     ids = sorted(by_id)
     random.Random(seed).shuffle(ids)
     if limit:
@@ -112,20 +115,24 @@ def random_replacement(clean, corrupt, seed):
     return (b + direction * (a - b).norm() / direction.norm()).to(corrupt.dtype)
 
 
-def patch(args, dataset, directory):
+def patch(args, dataset, directory, row_builder=rows, formats=LANGUAGES, paired=False):
     saved = read_json(directory / "baseline.json")
     meta, records = saved["meta"], saved["records"]
-    if meta["dataset_hash"] != dataset_hash(dataset) or meta["model"] != args.model:
+    if meta["dataset_hash"] != dataset_hash(dataset) or meta["model"] != args.model or (args.revision != "main" and args.revision != meta["revision"]):
         raise ValueError("Baseline model or dataset mismatch")
+    if meta.get('formats', list(LANGUAGES)) != list(formats):
+        raise ValueError('Baseline formats changed')
     dev_accuracy = {}
-    for lang in LANGUAGES:
+    for lang in formats:
         subset = [r for r in records if r["split"] == "dev" and r["language"] == lang]
+        if not subset:
+            raise ValueError(f"No development rows for {lang}")
         dev_accuracy[lang] = float(np.mean([correct(r) for r in subset]))
     low = min(dev_accuracy.values()) < args.min_dev_accuracy
     if low and not args.allow_low_accuracy:
         raise ValueError(f"Development accuracy below gate: {dev_accuracy}. "
                          "Inspect baseline; use --allow-low-accuracy only for diagnostics.")
-    cases, selection = select_cases(records, args.selection, args.max_instances, args.seed)
+    cases, selection = select_cases(records, args.selection, args.max_instances, args.seed, formats, paired)
     if not cases:
         raise ValueError("No eligible cases. Inspect baseline or use --selection all for exploratory runs.")
     runner, dtype = get_runner(args, meta["revision"])
@@ -146,6 +153,7 @@ def patch(args, dataset, directory):
         "dev_accuracy": dev_accuracy, "min_dev_accuracy": args.min_dev_accuracy,
         "exploratory": bool(low or args.selection == "all"),
         "seed": args.seed, "layers": layers, "cases": cases, "controls": list(CONTROLS),
+        "formats": list(formats), "paired": paired,
     }
     # Normalize tuples before comparing serialized metadata on resume.
     settings["cases"] = [list(c) for c in cases]
@@ -153,20 +161,20 @@ def patch(args, dataset, directory):
     if config_path.exists() and read_json(config_path) != settings:
         raise ValueError("Patch settings changed. Use a new run directory.")
     write_json(config_path, settings)
-    all_items = {key(row): runner.prepare(row) for row in rows(dataset) if row["split"] == "test"}
+    all_items = {key(row): runner.prepare(row) for row in row_builder(dataset) if row["split"] == "test" and row['language'] in formats}
     by_key = {key(row): row for row in records}
     jobs = []
     needed = {}
     for case_i, (id_, variant) in enumerate(cases):
-        for target in LANGUAGES:
+        for target in formats:
             corrupt_key = (id_, variant, target, "corrupt")
             clean_key = (id_, variant, target, "clean")
             clean = by_key[clean_key]
             corrupt = by_key[corrupt_key]
-            for source in LANGUAGES:
+            for source in formats:
                 source_clean = (id_, variant, source, "clean")
                 source_corrupt = (id_, variant, source, "corrupt")
-                donor = donor_for(by_key[source_clean], records, args.seed + case_i * 3 + LANGUAGES.index(source))
+                donor = donor_for(by_key[source_clean], records, args.seed + case_i * len(formats) + formats.index(source))
                 donor_key = key(donor)
                 for k in (source_clean, source_corrupt, donor_key, corrupt_key):
                     item = all_items[k]

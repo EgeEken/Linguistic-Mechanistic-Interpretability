@@ -35,6 +35,10 @@ H3: Kumru is less sensitive to fragmentation in Turkish negation-dependent infer
 
 Compare negation constructions within Turkish as well as across languages. Comparing Kumru to Qwen alone can't tell us whether differences come from the language, tokenizer or pretraining.
 
+## Running the experiment
+
+[Setup, run commands and output files](RUN.md). No experimental results yet.
+
 ## Relevant papers
 
 - [Zhou et al. (ICML 2026), How Language Models Process Negation](https://proceedings.mlr.press/v306/zhou26bq.html): models can represent negation correctly internally while later attention promotes shortcuts. The authors find both suppression and construction mechanisms in Mistral and Llama. This is probably the most directly relevant paper for this study.
