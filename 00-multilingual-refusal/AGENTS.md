@@ -25,5 +25,7 @@ Read root AGENTS.md, README.md and RUN.md. Study 0 is a small controlled refusal
 
 ## Handoff
 
+- Follow the root Required Git handoff. Commit and push relevant code, report, aggregate results, figures and updated instructions to origin/main after each pass. Return the verified remote commit SHA and artifact links.
+
 - Record model/revision, dataset hash, seed, gate results, sample counts, effect sizes and intervals, output paths, and limitations. Link each finding to its next experiment and falsifier.
 - Pending: resolve uv.lock; real model smoke; human language review; paired H2/H3 uncertainty and expanded audit; synthetic causal validation. No actual results yet.

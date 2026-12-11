@@ -22,6 +22,8 @@ Read root AGENTS.md, README.md and RUN.md. Use Study 1 logical forms. Keep ASCII
 
 ## Handoff
 
+- Follow the root Required Git handoff. Commit and push relevant code, report, aggregate results, figures and updated instructions to origin/main after each pass. Return the verified remote commit SHA and artifact links.
+
 - Record canonical dataset hash, source dataset path, format subset, notation/scaffold, model revision, CIs and run coverage.
 - Link each H1–H3 result to its files and next falsifiable experiment. No results until local run completes.
 - Pending: real-model validation; scaffold-language and matched-rule interventions, arithmetic extension.

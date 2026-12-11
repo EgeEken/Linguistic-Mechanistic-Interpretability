@@ -3,12 +3,24 @@
 ## Scope and workflow
 
 - Apply these instructions repo-wide. Read the study README before work.
-- Use `main` directly. Do not create branches or PRs unless requested. Commit/push only with user authorization.
+- Use `main` directly. Do not create branches or PRs unless requested.
+- Treat every requested implementation, experiment or analysis pass as authorized to commit and push its relevant changes. Do not ask for separate permission. Honor an explicit user instruction to defer publication.
 - Current phase: Studies 0–4 have initial experiment pipelines. Run smoke tests before interpreting results.
 - Keep public READMEs short. Include research questions, methods, hypotheses, evidence and references. Keep internal tooling decisions and agent handoffs here. Put user-facing execution commands in the study run guide.
 - Add study-level AGENTS.md only for instructions specific to that study.
 - Use ASD-STE100-inspired English for agent documentation: short sentences, active voice, one action per instruction, consistent terms. Keep technical names and exact identifiers. No filler.
 - Make focused changes. Prefer simple code. Avoid speculative abstractions, redundant fallbacks and unnecessary comments.
+
+## Required Git handoff
+
+- At the start of each pass, inspect Git status and fetch origin/main. Integrate upstream changes without discarding local work.
+- At the end of each pass, update the study REPORT.md with measured results, methods, limitations and the next step. Update RUN.md and AGENTS.md to match the actual implementation and status.
+- Commit code, tests, validated lockfiles, reproducible analysis scripts, concise aggregate tables, figure files and necessary non-sensitive run metadata. Use stable study-relative paths. Put reviewable results outside ignored run directories.
+- Include test commands and outcomes, checkpoint identifiers and revisions, dataset hashes, seeds, sample counts, uncertainty estimates, and links between reported claims and supporting artifacts. Label preliminary, failed, skipped and unverified work explicitly.
+- Keep raw run caches, activation tensors, weights, credentials, private messages, personal paths and other sensitive data outside Git. Sanitize all published artifacts. Do not commit unrelated user changes.
+- Review the staged diff and check artifact sizes before commit. Commit coherent partial work and a factual handoff if a pass is blocked.
+- Push the relevant commit or commits to origin/main. Fetch and verify the remote commit SHA. Do not force-push or overwrite concurrent changes.
+- Return the pushed commit SHA, GitHub links to the report and figures, validation status and unresolved issues in the final response. If publication fails, report the exact blocker and the local commit SHA. Do not claim a push succeeded without verification.
 
 ## Environment
 
@@ -36,6 +48,6 @@
 - Report raw logit differences and normalized recovery. Aggregate before normalization. Flag near-zero denominators. Bootstrap paired instances, not translations.
 - Separate probe evidence from causal evidence. Do not infer identical circuits from shared information. Do not infer pretraining causality from unmatched models.
 - Set thresholds, exclusion rules and analysis choices on development data before held-out evaluation.
-- Record model revision, dataset seed, prompt/template version, library versions, dtype, hardware and intervention settings. Save per-example metrics and aggregate results. Keep large weights/caches outside Git.
+- Record model revision, dataset seed, prompt/template version, library versions, dtype, hardware and intervention settings. Save per-example metrics and aggregate results. Keep large weights/caches outside Git. Publish compact reviewable aggregate results under the study directory.
 - Studies 1–4 reuse Study 1's runner and patching engine. Study 0 uses read-only hidden-state extraction and a separate fictional-rule benchmark. Shared CLI/probes/analysis live in research_shared. Keep separate run directories per study, model and config.
 - Run small tests before full sweeps. Report failures, null results and untested claims. Keep handoff notes factual: status, changed files, evidence, next step.

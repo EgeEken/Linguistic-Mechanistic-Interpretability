@@ -22,6 +22,8 @@ Read root AGENTS.md, README.md and RUN.md. Study 1 owns the canonical logical da
 
 ## Handoff
 
+- Follow the root Required Git handoff. Commit and push relevant code, report, aggregate results, figures and updated instructions to origin/main after each pass. Return the verified remote commit SHA and artifact links.
+
 - Record run ID, model revision, dataset hash, thresholds, runtime/VRAM, failed checks, artifact paths, measured effects and CIs.
-- Link each finding to next experiment and explicit falsifier. Update README only with verified findings. Keep raw outputs outside Git; commit concise result tables/figures if requested.
+- Link each finding to next experiment and explicit falsifier. Update README only with verified findings. Keep raw outputs outside Git; commit concise result tables and figures at the end of each pass.
 - Pending: local dependency lock, pytest, real-model smoke/pilot; ProofWriter external validation and finer circuit localization remain follow-ups.

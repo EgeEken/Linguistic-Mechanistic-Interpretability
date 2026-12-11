@@ -22,6 +22,8 @@ Read root AGENTS.md, README.md and RUN.md. Reuse Study 1 causal engine. Keep lan
 
 ## Handoff
 
+- Follow the root Required Git handoff. Commit and push relevant code, report, aggregate results, figures and updated instructions to origin/main after each pass. Return the verified remote commit SHA and artifact links.
+
 - Report task, construction, tokenizer offsets, model revision, sample counts, CIs, patch coverage and all controls. Link plots/CSV to specific hypothesis.
 - Record whether next step is better templates, more verbs, position refinement or component ablation. State expected effect and falsifier.
 - Pending: real-model validation, larger human-reviewed templates, matched non-negation edits, component-level ablation. Do not report unrun results.

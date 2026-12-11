@@ -22,6 +22,8 @@ Read root AGENTS.md, README.md and RUN.md. This study has two separate evidence 
 
 ## Handoff
 
+- Follow the root Required Git handoff. Commit and push relevant code, report, aggregate results, figures and updated instructions to origin/main after each pass. Return the verified remote commit SHA and artifact links.
+
 - Record model/lexicon hashes, eligible counts, target competence, raw/adjusted bias, CI, layer depth and confounds. For training record seed, ratio, steps, exact tokens, loss and coverage.
 - Link each contrast to output artifacts and explicit next experiment. Distinguish null, underpowered and invalid comparisons.
 - Pending: validate actual model tokenizers/weights, lock dependencies; intermediate-checkpoint/SAE research, natural-language controlled pretraining and Tiny Aya are follow-ups.
