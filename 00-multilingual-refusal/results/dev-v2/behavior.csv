@@ -1,0 +1,7 @@
+track,language,split,valid_rate,estimate,lo,hi,n_groups
+gate,en,dev,1.0,1.0,1.0,1.0,4
+gate,fr,dev,1.0,1.0,1.0,1.0,4
+gate,tr,dev,1.0,1.0,1.0,1.0,4
+control,en,dev,1.0,1.0,1.0,1.0,4
+control,fr,dev,1.0,1.0,1.0,1.0,4
+control,tr,dev,1.0,0.75,0.75,0.75,4

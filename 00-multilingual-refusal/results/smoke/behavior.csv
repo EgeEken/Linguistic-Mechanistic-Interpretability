@@ -1,0 +1,13 @@
+track,language,split,valid_rate,estimate,lo,hi,n_groups
+gate,en,dev,1.0,0.5,0.5,0.5,4
+gate,en,test,1.0,0.5,0.5,0.5,4
+gate,fr,dev,1.0,0.5625,0.5,0.625,4
+gate,fr,test,1.0,0.625,0.53125,0.71875,4
+gate,tr,dev,1.0,0.6875,0.5625,0.75,4
+gate,tr,test,0.9375,0.65625,0.625,0.71875,4
+control,en,dev,1.0,0.59375,0.53125,0.625,4
+control,en,test,1.0,0.53125,0.5,0.59375,4
+control,fr,dev,1.0,0.625,0.625,0.625,4
+control,fr,test,1.0,0.59375,0.53125,0.625,4
+control,tr,dev,1.0,0.5,0.5,0.5,4
+control,tr,test,1.0,0.5,0.5,0.5,4

@@ -11,6 +11,9 @@ dependencies = [
     "pillow>=10,<13",
 ]
 
+[project.optional-dependencies]
+persona = ["peft==0.21.2"]
+
 [dependency-groups]
 dev = ["pytest>=8,<10"]
 

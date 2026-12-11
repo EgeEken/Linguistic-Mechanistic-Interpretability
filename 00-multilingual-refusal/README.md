@@ -30,4 +30,6 @@ The first experiment is a controlled analogue, not a direct replication of safet
 - [Hawkins et al. (ICML 2026), The Heterogeneous Safety Impacts of Benign Multilingual Fine-Tuning](https://proceedings.mlr.press/v306/hawkins26a.html).
 - [Heretic](https://github.com/p-e-w/heretic), an automated model-modification framework; reference only.
 
-[Run instructions](RUN.md). No results yet.
+The initial Qwen3.5-2B experiment and all three benign audits are complete. Qwen3-1.7B and PersonaSFT failed the development gate, so held-out geometry is available for Qwen3.5-2B. Benign ratings are preliminary.
+
+[Report](REPORT.md) · [Aggregate results](results/) · [Figures](figures/) · [Run instructions](RUN.md).

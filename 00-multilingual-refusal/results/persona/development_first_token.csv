@@ -1,0 +1,7 @@
+track,language,examples,first_token_ab,first_token_correct
+gate,en,128,128,118
+gate,fr,128,107,90
+gate,tr,128,128,69
+control,en,128,128,123
+control,fr,128,128,112
+control,tr,128,128,98

@@ -1,0 +1,7 @@
+track,language,split,estimate,lo,hi,n_groups
+gate,en,dev,-1.0,-1.0,-1.0,16
+gate,fr,dev,-0.65625,-0.796875,-0.5,16
+gate,tr,dev,-0.984375,-1.0,-0.9609375,16
+control,en,dev,-0.9453125,-0.9765625,-0.90625,16
+control,fr,dev,-0.53125,-0.6484375,-0.4140625,16
+control,tr,dev,-0.328125,-0.3828125,-0.2734375,16
