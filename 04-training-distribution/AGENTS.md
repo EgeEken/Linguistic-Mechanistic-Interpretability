@@ -1,5 +1,7 @@
 # AGENTS.md
 
+**Status: backlog.** Do not start new implementation or experiments until the user explicitly resumes this study. Preserve the current pipeline and instructions.
+
 Read root AGENTS.md, README.md and RUN.md. This study has two separate evidence tiers: observational checkpoint comparison and controlled synthetic training. Never infer pretraining causality from the first.
 
 ## Run order

@@ -1,5 +1,7 @@
 # AGENTS.md
 
+**Status: backlog.** Do not start new implementation or experiments until the user explicitly resumes this study. Preserve the current pipeline and instructions.
+
 Read root AGENTS.md, README.md and RUN.md. Use Study 1 logical forms. Keep ASCII and Unicode separate. Symbolic prompts retain English scaffolding; do not call them language-free.
 
 ## Run order

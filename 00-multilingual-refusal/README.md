@@ -1,4 +1,4 @@
-# Study 0: Multilingual refusal geometry
+# Study 0: Multilingual decision geometry
 
 ## Idea
 
@@ -33,3 +33,7 @@ The first experiment is a controlled analogue, not a direct replication of safet
 The initial Qwen3.5-2B experiment and all three benign audits are complete. Qwen3-1.7B and PersonaSFT failed the development gate, so held-out geometry is available for Qwen3.5-2B. Benign ratings are preliminary.
 
 [Report](REPORT.md) · [Aggregate results](results/) · [Figures](figures/) · [Run instructions](RUN.md).
+
+## Next step
+
+Turn the initial study and its independent confirmation into a runnable research notebook. The primary claim concerns fictional decision framing, not actual safety refusal. Replicate on new rule families with two matched controls, test the exploratory cross-language decoding asymmetry and validate causal effects on harmless synthetic decisions. Keep the existing pilot results unchanged. See [continuation protocol](PROTOCOL.md).

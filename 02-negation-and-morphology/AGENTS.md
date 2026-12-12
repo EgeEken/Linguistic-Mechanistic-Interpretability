@@ -1,5 +1,7 @@
 # AGENTS.md
 
+**Status: backlog.** Do not start new implementation or experiments until the user explicitly resumes this study. Preserve the current pipeline and instructions.
+
 Read root AGENTS.md, README.md and RUN.md. Reuse Study 1 causal engine. Keep language/construction separate from model identity.
 
 ## Run order

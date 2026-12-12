@@ -1,5 +1,7 @@
 # AGENTS.md
 
+**Status: backlog.** Do not start new implementation or experiments until the user explicitly resumes this study. Preserve the current pipeline and instructions.
+
 Read root AGENTS.md, README.md and RUN.md. Study 1 owns the canonical logical dataset and shared patching runner. Maintain compatibility with Studies 2–4.
 
 ## Run order

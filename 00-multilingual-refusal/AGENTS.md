@@ -2,6 +2,14 @@
 
 Read root AGENTS.md, README.md and RUN.md. Study 0 is a small controlled refusal-geometry study plus benign over-refusal audit. Keep these evidence tracks separate.
 
+## Current priority
+
+- Read PROTOCOL.md. Preserve the published pilot at 43356cd6b869ba4d98b85068be65cb938314021b.
+- Use Study_0.ipynb as the primary final deliverable. Follow the root Research notebooks rules. Show the pilot and confirmation separately. Include published pilot figures and explicit commands or cells for recomputation.
+- Prioritize independent confirmation of H1 with new rule families and a second matched control. Treat the TR-to-FR decoding result as exploratory until replicated.
+- Test causal effects only on harmless fictional decisions. Use identity and within-language controls before interpreting transfer. Keep real refusal audits observational.
+- Defer comparator retries and expanded benign audit until primary confirmation is complete. Do not claim that the fictional geometry explains actual safety refusal.
+
 ## Run order
 
 - Use local uv environment. Do not change root Transformers pin. Resolve lockfile after tests pass.
