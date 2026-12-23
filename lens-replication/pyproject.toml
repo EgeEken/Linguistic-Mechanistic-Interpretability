@@ -15,6 +15,7 @@ dependencies = [
     "anywidget",
     "tqdm",
     "nbformat>=5.11.1",
+    "imageio-ffmpeg>=0.8.2",
 ]
 
 [dependency-groups]
