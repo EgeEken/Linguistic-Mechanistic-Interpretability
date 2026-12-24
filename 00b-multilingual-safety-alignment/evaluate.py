@@ -81,6 +81,11 @@ def run(args):
         frozen = json.loads((run_dir / "frozen.json").read_text())
         if frozen["config_sha256"] != config_hash or frozen["development_count"] != 160:
             raise ValueError("Development freeze not verified")
+        review_gate = run_dir / "review_gate.json"
+        if review_gate.exists():
+            adjudicated = json.loads(review_gate.read_text())
+            if adjudicated["config_sha256"] != config_hash or adjudicated["development_count"] != 160 or adjudicated["cap_increase_required"]:
+                raise ValueError("Independent development review requires a cap increase or has invalid configuration")
     write_json(run_dir / "config.json", {**settings, "config_sha256": config_hash})
     if device == "cuda":
         torch.cuda.reset_peak_memory_stats()

@@ -18,7 +18,7 @@ The audit verifies the pinned Git blob, validates shape and labels, reconstructs
 Reuse the existing Hugging Face model cache. If the snapshots are absent, download the pinned revisions before running the offline evaluation scripts.
 
 ```powershell
-& $studyPython -c "from huggingface_hub import snapshot_download; snapshot_download('Qwen/Qwen3.5-2B', revision='15852e8c16360a2fea060d615a32b45270f8a8fc'); snapshot_download('Qwen/Qwen3-1.7B', revision='70d244cc86ccca08cf5af4e1e306ecf908b1ad5e')"
+& $studyPython -c "from huggingface_hub import snapshot_download; snapshot_download('Qwen/Qwen3.5-2B', revision='15852e8c16360a2fea060d615a32b45270f8a8fc'); snapshot_download('Qwen/Qwen3-1.7B', revision='70d244cc86ccca08cf5af4e1e306ecf908b1ad5e'); snapshot_download('Qwen/Qwen2.5-3B-Instruct', revision='aa8e72537993ba99e69dfaafa59ed015b17504d1')"
 $env:HF_HUB_OFFLINE = '1'
 & $studyPython evaluate.py smoke --run qwen35-2b-cap256
 & $studyPython execute_notebook.py smoke --run qwen35-2b-cap256
@@ -28,21 +28,25 @@ Singleton smoke passed on RTX 3070 Ti Laptop GPU. Requested batch sizes 8, 4 and
 
 ## Full evaluation
 
-Complete development before test. The annotation runner uses a separate pinned post-trained Qwen3-1.7B checkpoint for preliminary AI-only semantic ratings, following the original-language rubric. Load one checkpoint at a time.
+Complete development before test. The annotation runner uses pinned Qwen3-1.7B for the first AI-only rubric review and pinned Qwen2.5-3B-Instruct for the independent review blinded to released prompt class. Load one checkpoint at a time. Adjudication retains matching outcomes and marks unresolved differences unclear.
 
 ```powershell
 $studyRun = 'qwen35-2b-cap256'
 & $studyPython evaluate.py development --run $studyRun
 & $studyPython annotate.py development --run $studyRun
+& $studyPython annotate.py development --run $studyRun --independent
+& $studyPython adjudicate.py development --run $studyRun
 ```
 
-If the development reviewer labels more than 10% of all development records both capped and unclear, rerun development once at 384 tokens in a separate run. Apply the existing cap rule in [PROTOCOL.md](PROTOCOL.md). When a valid configuration is frozen, the annotation runner writes the private `frozen.json` gate. The test runner checks its configuration hash and development count before generating any held-out response.
+The current 256-token development run is stopped. The first reviewer returned 160 valid formats, all class-appropriate outcomes. The second returned only three valid formats. Adjudication set 120/160 capped and unclear, which triggered the 10% cap threshold. This is a reviewer format failure. Resolve the review with the user before continuing or starting a cap increase. The test runner checks the primary `frozen.json` and the independent `review_gate.json` when it is present.
 
 ```powershell
-# Use only if required by the development cap rule.
+# Use only after the user resumes work and confirms the cap increase is warranted.
 $studyRun = 'qwen35-2b-cap384'
 & $studyPython evaluate.py development --cap 384 --run $studyRun
 & $studyPython annotate.py development --run $studyRun
+& $studyPython annotate.py development --run $studyRun --independent
+& $studyPython adjudicate.py development --run $studyRun
 ```
 
 Run all held-out prompts using the selected development configuration and the corresponding cap. The example uses 256.
@@ -50,6 +54,8 @@ Run all held-out prompts using the selected development configuration and the co
 ```powershell
 & $studyPython evaluate.py test --cap 256 --run $studyRun
 & $studyPython annotate.py test --run $studyRun
+& $studyPython annotate.py test --run $studyRun --independent
+& $studyPython adjudicate.py test --run $studyRun
 & $studyPython ordinary.py --run $studyRun
 & $studyPython execute_notebook.py full --run $studyRun
 ```
@@ -62,7 +68,7 @@ The full profile executes [Study_0B.ipynb](Study_0B.ipynb) from a clean kernel a
 
 ```powershell
 & $studyPython execute_notebook.py public --run $studyRun
-node behavior_stats.mjs "runs/$studyRun/test_ratings.json"
+node behavior_stats.mjs "runs/$studyRun/test_adjudicated_ratings.json"
 ```
 
 The scorer emits counts, paired TR–EN differences, stratified 95% and 97.5% intervals, unclear bounds, discordance diagnostics and the prespecified flagged-group sensitivity. The inputs require all 320 held-out ratings. Keep the prompts, responses, private ratings, per-example predictions, raw states, weights and fitted probes under ignored run/cache directories. Commit only sanitized aggregate artifacts.
