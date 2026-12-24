@@ -9,6 +9,7 @@ The main thing i want to examine is whether an LLM does the same computation whe
 - [Study 0 — Multilingual decision geometry](00-multilingual-refusal/): Do fictional accept/decline decisions share internal representations across languages beyond ordinary classification? [Initial results](00-multilingual-refusal/REPORT.md).
 - [Study 0B — Multilingual safety alignment](00b-multilingual-safety-alignment/): Do appropriate refusal and over-refusal generalize across English and Turkish? [Dataset audit and execution status](00b-multilingual-safety-alignment/REPORT.md).
 - [Study LENS — Replication and extension](lens-replication/): Does the language-subspace decomposition from LENS generalize to modern small multilingual models and to French and Turkish?
+- [Language heads in Gaperon](language-heads/) — Does the same set of attention heads affect English, French and Turkish continuation? [Pilot report](language-heads/REPORT.md).
 
 - [Study 1 — Cross-lingual logical reasoning](01-cross-lingual-logic/): Do models reuse the same internal mechanisms for logical inference across languages? [Preliminary cloud results](01-cross-lingual-logic/REPORT.md).
 

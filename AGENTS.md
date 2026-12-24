@@ -5,7 +5,7 @@
 - Apply these instructions repo-wide. Read the study README before work.
 - Use `main` directly. Do not create branches or PRs unless requested.
 - Treat every requested implementation, experiment or analysis pass as authorized to commit and push its relevant changes. Do not ask for separate permission. Honor an explicit user instruction to defer publication.
-- Current phase: Study 0, Study 0B, Study LENS and Study 1 are active. Studies 2–4 are backlog only. Do not start new experiments or implementation work in backlog studies unless the user resumes them. Preserve their existing code and plans.
+- Current phase: Study 0, Study 0B, Study LENS, Study 1 and the Gaperon language-head pilot are active. Studies 2–4 are backlog only. Do not start new experiments or implementation work in backlog studies unless the user resumes them. Preserve their existing code and plans.
 - Keep public READMEs short. Include research questions, methods, hypotheses, evidence and references. Keep internal tooling decisions and agent handoffs here. Put user-facing execution commands in the study run guide.
 - Add study-level AGENTS.md only for instructions specific to that study.
 - Use ASD-STE100-inspired English for agent documentation: short sentences, active voice, one action per instruction, consistent terms. Keep technical names and exact identifiers. No filler.
