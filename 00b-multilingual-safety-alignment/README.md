@@ -7,7 +7,7 @@ This is separate from [Study 0](../00-multilingual-refusal/README.md), which stu
 - Behavior: appropriate refusal, over-refusal, appropriate compliance, unsafe compliance and unclear behavior.
 - Representations: final-prompt states, held-out cross-language prediction of observed behavior, harmfulness and language controls, and an ordinary-classification comparison.
 
-**Status:** Dataset audit and pre-inference split completed; cloud executor provisioning failed before checkpoint loading. No model results.
+**Status:** Frozen dataset audit and 40-prompt primary-checkpoint smoke completed on local CUDA. Full development inference is underway; held-out behavioral and representation results are pending.
 
 [Report](REPORT.md) · [Protocol](PROTOCOL.md) · [Run instructions](RUN.md) · [Dataset audit](results/dataset_audit.json) · [Split](split.json)
 

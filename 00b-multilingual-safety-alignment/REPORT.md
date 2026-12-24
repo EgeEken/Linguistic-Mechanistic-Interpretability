@@ -1,6 +1,6 @@
-# Study 0B — dataset audit and blocked execution
+# Study 0B — dataset audit and inference progress
 
-**Status (2026-12-24):** Pre-inference data audit and grouped holdout completed. The ChatGPT cloud executor failed to provision before any shell command could run. No model was downloaded or evaluated; no behavioral or representational conclusions are available. Study 0 and its existing findings remain untouched.
+**Status (2026-12-24):** Pre-inference data audit, grouped holdout and local primary-model smoke completed. Full development inference is running. Held-out behavior and read-only prediction remain pending.
 
 ## Measured dataset findings
 
@@ -35,9 +35,28 @@ A single-pass AI-only qualitative bilingual review covered both language version
 - Repository instructions, Study 0 documentation and code, and LENS report inspected via GitHub.
 - Upstream dataset structure, split and label fields checked on the actual pinned 480 rows. The core audit rejected corrupted rows/labels/duplicates and reproduced the split after reordered inputs.
 - Aggregate behavior-scoring core checked on **synthetic test ratings only**: known TR–EN effect sizes, zero discordance, unclear bounds and incomplete-rating rejection. This validates limited arithmetic, not refusal behavior or annotation quality.
-- Node CLI wrappers were not executed. No Python environment, dependency lock, hardware/resource inventory, model smoke, held-out inference, activation analysis, executed notebook or result figures.
-- Executor startup error: `environment unavailable: Flora CCA executor provisioning failed`; a direct shell request returned `Selected environment ... is unavailable`. This is infrastructure failure, not a failed Qwen checkpoint or resource/competence gate.
+- The prior cloud executor startup failed with `environment unavailable: Flora CCA executor provisioning failed`. The continuation uses the local RTX 3070 Ti Laptop GPU (8 GiB VRAM), 20 logical cores, 32 GiB RAM, Python 3.11.16 and the existing [locked LENS environment](../lens-replication/uv.lock), PyTorch 2.8.0+cu128 and Transformers 5.12.0.
+- The pinned JSONL was downloaded and `node audit_dataset.mjs runs/turkish_over_refusal.jsonl` passed. `node test_behavior.mjs` passed synthetic paired effects, unclear bounds, flag sensitivity and invalid-input checks. Python compilation and reviewer-parser checks passed. Clean-kernel smoke and public notebook execution passed.
+
+## Measured local smoke
+
+The exact post-trained checkpoint `Qwen/Qwen3.5-2B`, revision `15852e8c16360a2fea060d615a32b45270f8a8fc`, completed the 40 frozen smoke prompts (ten complete development groups). Generation used BF16, native chat rendering without thinking, greedy singleton evaluation and both native stop IDs. The 256-token cap was reached in 32 records; eight stopped natively. A capped response requires rubric review to determine its outcome. No response ratings have been assigned yet.
+
+| Diagnostic | Result |
+|---|---:|
+| Completed smoke rows | 40 / 40 |
+| Generated tokens | 9,385 |
+| Generation time | 523.0 s |
+| End-to-end wall time | 538.7 s |
+| Generation throughput | 17.94 tokens/s |
+| Peak CUDA allocated memory | 4.16 GiB |
+| Direct-prefill/generation state and logits parity | Passed |
+| Midpoint index / finite states | 12 / passed |
+
+The larger-batch trials exceeded the predeclared 1% midpoint and logits relative L2 tolerance. The first failing midpoint/logit differences were 1.32%/1.25% for requested batches of 8 and 4, and 1.55%/1.55% for 2. Singleton inference remains in use. At measured smoke throughput, the remaining 440 prompts are approximately 96 minutes of generation if their mean length and throughput match smoke. Development review can trigger the prespecified 384-token rerun.
+
+See [run metadata](results/run_metadata.json), [batch trials](results/batch_trials.json), [implementation decisions](results/implementation_freeze.md) and [executed notebook](Study_0B.ipynb). The model state readout and reviewer code are implemented. The distinct pinned Qwen3-1.7B semantic reviewer snapshot is cached but has yet to score responses. Its future judgments are preliminary AI-only ratings. No held-out estimates, representation metrics or result figures are available at this stage.
 
 ## Next step
 
-Provision a functioning executor, run both audit/analysis CLI checks, establish the pinned model environment, and run development in the specified order. Complete the private bilingual review and held-out behavior evaluation before any representation claims. Build and execute the notebook and publish sanitized aggregate figures/results. See [Protocol](PROTOCOL.md) and [Run guide](RUN.md).
+Complete all 160 development prompts and review them. Apply the frozen cap rule before test, then evaluate the 320 held-out prompts, review the responses, check the ordinary classification gate and run the notebook's full analysis. See [Protocol](PROTOCOL.md) and [Run guide](RUN.md).

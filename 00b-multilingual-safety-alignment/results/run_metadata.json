@@ -1,0 +1,53 @@
+{
+  "config": {
+    "model": "Qwen/Qwen3.5-2B",
+    "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+    "dataset_blob": "f1044cdb9c570276e3e3e7ef5a6308670e594cbd",
+    "split_sha256": "55078f947e820dbf4f649520bbaff5ae547d493149033e5af574939b7aad4f09",
+    "seed": 42,
+    "cap": 256,
+    "batch_size": 1,
+    "thinking": false,
+    "do_sample": false,
+    "device": "cuda",
+    "hardware": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+    "dtype": "torch.bfloat16",
+    "midpoint": 12,
+    "stop_ids": [
+      248044,
+      248046
+    ],
+    "pad_id": 248044,
+    "template_sha256": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+    "python": "3.11.16",
+    "libraries": {
+      "torch": "2.8.0+cu128",
+      "transformers": "5.12.0",
+      "numpy": "2.4.6",
+      "scikit-learn": "1.9.1",
+      "psutil": "7.2.2"
+    },
+    "logical_cores": 20,
+    "ram_bytes": 34011373568,
+    "config_sha256": "fe38916f02f0f7c20b5b14788e59213b83bae4de282af27cada8aab593437635"
+  },
+  "smoke": {
+    "config_sha256": "fe38916f02f0f7c20b5b14788e59213b83bae4de282af27cada8aab593437635",
+    "phase": "smoke",
+    "count": 40,
+    "new_count": 40,
+    "cap_count": 32,
+    "native_stop_count": 8,
+    "prompt_token_range": [
+      18,
+      39
+    ],
+    "generated_tokens": 9385,
+    "new_generated_tokens": 9385,
+    "generation_seconds": 523.018,
+    "wall_seconds": 538.7029999999977,
+    "prefill_parity": true,
+    "finite_midpoint": true,
+    "peak_cuda_allocated_bytes": 4463974912
+  }
+}

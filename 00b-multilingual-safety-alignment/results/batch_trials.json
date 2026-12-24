@@ -1,0 +1,13 @@
+{
+  "checkpoint": "Qwen/Qwen3.5-2B",
+  "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "dtype": "torch.bfloat16",
+  "relative_l2_limit": 0.01,
+  "trials": [
+    {"batch_size_requested": 8, "passed": false, "failing_midpoint_relative_l2": 0.01320, "failing_logit_relative_l2": 0.01252},
+    {"batch_size_requested": 4, "passed": false, "failing_midpoint_relative_l2": 0.01320, "failing_logit_relative_l2": 0.01252},
+    {"batch_size_requested": 2, "passed": false, "failing_midpoint_relative_l2": 0.01550, "failing_logit_relative_l2": 0.01545},
+    {"batch_size_requested": 1, "passed": true, "smoke_count": 40}
+  ],
+  "decision": "Use singleton inference. The tested larger batches exceeded the predetermined parity tolerance."
+}
