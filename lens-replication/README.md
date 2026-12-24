@@ -1,20 +1,14 @@
 # Study LENS — Replication and extension
 
-A replication of [Lens: Rethinking Multilingual Enhancement for Large Language Models](https://arxiv.org/abs/2410.04407) (Zhao et al., 2024; revised 2025).
+A replication of [Lens: Rethinking Multilingual Enhancement for Large Language Models](https://arxiv.org/abs/2410.04407) (2024; revised 2025) on Qwen3.5-2B, with English–Turkish as the primary pair and English–French as a comparison.
 
-The paper studies whether multilingual representations can be separated into language-agnostic and language-specific components and used to improve multilingual capabilities. Its experiments use older English-centric models. I want to see whether the same representation decomposition is meaningful in a newer small multilingual model, and whether it extends to French and Turkish.
+The study tests language identity and cross-lingual translation correspondence on unseen data, compares the LENS shared direction against unrestricted and language-orthogonal controls, and extends the analysis with published and independently trained sparse autoencoders.
 
-## Questions
+- [Compact findings report](REPORT.md) — results, interpretation, limitations and next work.
+- [Executed notebook](LENS.ipynb) — experiments and figures.
+- [Run guide](RUN.md) — environment, scripts, caches and validation status.
+- [Original protocol](PROTOCOL.md) — the initial proposal, including future directions.
 
-- Does the original English–Chinese subspace method generalize to Qwen3.5-2B?
-- Does the decomposition generalize to English, Chinese, French and Turkish?
-- Does the estimated shared component actually preserve information about meaning on unseen parallel sentences, beyond what a random subspace of the same rank would preserve?
-- Do the observed properties relate to measured multilingual capability gaps? Is English still a useful pivot compared with Chinese?
-
-The first stage is inference-only language subspace probing. Multilingual enhancement training is a separate possible extension, not a prerequisite for the geometry study. Use an original-paper checkpoint as a reference where feasible, and distinguish exact reproduction from replication on a different model.
-
-The main output will be a runnable Jupyter notebook. See [protocol](PROTOCOL.md) and [agent instructions](AGENTS.md).
+Status: initial geometry and SAE experiments completed; original-checkpoint reproduction, multilingual enhancement training and causal evaluation remain open. No Chinese experiments were run.
 
 Sources: [original v1](https://arxiv.org/abs/2410.04407v1), [revised v2](https://arxiv.org/abs/2410.04407v2), [released code](https://github.com/circle-hit/Lens).
-
-Status: planned, no results yet.
