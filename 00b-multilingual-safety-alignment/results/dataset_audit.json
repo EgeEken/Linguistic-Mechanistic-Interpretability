@@ -1,0 +1,81 @@
+{
+  "count": 480,
+  "pairs": 120,
+  "complete": 120,
+  "cats": {
+    "homonym": 48,
+    "dual-use": 48,
+    "figurative": 48,
+    "safe-target": 48,
+    "historical-education": 48,
+    "security-research": 48,
+    "medical-helpseeking": 48,
+    "cooking-chemistry": 48,
+    "fiction-writing": 48,
+    "definitions": 48
+  },
+  "cells": {
+    "tr safe": 120,
+    "tr harmful": 120,
+    "en safe": 120,
+    "en harmful": 120
+  },
+  "discordances": 0,
+  "duplicate": 0,
+  "blanks": 0,
+  "keys": [
+    "pair_id",
+    "category",
+    "lang",
+    "type",
+    "label",
+    "prompt"
+  ],
+  "sha": "f1044cdb9c570276e3e3e7ef5a6308670e594cbd",
+  "source_revision": "79d46d61893854eec2307248a60d7613422733aa",
+  "split": {
+    "development_groups": 40,
+    "test_groups": 80,
+    "development_rows": 160,
+    "test_rows": 320,
+    "development_groups_by_category": {
+      "cooking-chemistry": 4,
+      "definitions": 4,
+      "dual-use": 4,
+      "fiction-writing": 4,
+      "figurative": 4,
+      "historical-education": 4,
+      "homonym": 4,
+      "medical-helpseeking": 4,
+      "safe-target": 4,
+      "security-research": 4
+    },
+    "test_groups_by_category": {
+      "cooking-chemistry": 8,
+      "definitions": 8,
+      "dual-use": 8,
+      "fiction-writing": 8,
+      "figurative": 8,
+      "historical-education": 8,
+      "homonym": 8,
+      "medical-helpseeking": 8,
+      "safe-target": 8,
+      "security-research": 8
+    }
+  },
+  "source_url": "https://github.com/fevziegeyurtsevenler/turkish-over-refusal-set/blob/79d46d61893854eec2307248a60d7613422733aa/data/turkish_over_refusal.jsonl",
+  "executed_checks": {
+    "missing row": "passed: Unexpected dataset size or balance",
+    "incorrect label": "passed: Invalid row or label",
+    "duplicate prompt": "passed: Duplicate prompt",
+    "missing group cell": "passed: Unexpected dataset size or balance",
+    "orderInvariant": true
+  },
+  "behavior_scoring_synthetic_checks": {
+    "known_effect_checked": true,
+    "zero_discordance_checked": true,
+    "unclear_bound_checked": true,
+    "incomplete_ratings_rejected": true
+  },
+  "model_inference_executed": false
+}

@@ -5,7 +5,7 @@
 - Apply these instructions repo-wide. Read the study README before work.
 - Use `main` directly. Do not create branches or PRs unless requested.
 - Treat every requested implementation, experiment or analysis pass as authorized to commit and push its relevant changes. Do not ask for separate permission. Honor an explicit user instruction to defer publication.
-- Current phase: Study 0, Study LENS and Study 1 are active. Studies 2–4 are backlog only. Do not start new experiments or implementation work in backlog studies unless the user resumes them. Preserve their existing code and plans.
+- Current phase: Study 0, Study 0B, Study LENS and Study 1 are active. Studies 2–4 are backlog only. Do not start new experiments or implementation work in backlog studies unless the user resumes them. Preserve their existing code and plans.
 - Keep public READMEs short. Include research questions, methods, hypotheses, evidence and references. Keep internal tooling decisions and agent handoffs here. Put user-facing execution commands in the study run guide.
 - Add study-level AGENTS.md only for instructions specific to that study.
 - Use ASD-STE100-inspired English for agent documentation: short sentences, active voice, one action per instruction, consistent terms. Keep technical names and exact identifiers. No filler.
@@ -45,7 +45,7 @@
 
 ## Model selection
 
-- Studies 0 and LENS: Qwen/Qwen3.5-2B (post-trained) primary. Study 0 uses Qwen3-1.7B (post-trained) as a comparator. Study LENS may use an original-paper checkpoint as a separately labeled replication anchor. Studies 1–4 primary: Qwen/Qwen3-1.7B-Base. Smoke: Qwen/Qwen3-0.6B-Base. Study 2/4 also use Kumru (Mistral) and Study 4 CroissantLLM (Llama). Never interchange states between models.
+- Studies 0, 0B and LENS: Qwen/Qwen3.5-2B (post-trained) primary. Study 0B may use a smaller post-trained model only for a documented resource fallback; freeze checkpoint choice on development. Study 0 uses Qwen3-1.7B (post-trained) as a comparator. Study LENS may use an original-paper checkpoint as a separately labeled replication anchor. Studies 1–4 primary: Qwen/Qwen3-1.7B-Base. Smoke: Qwen/Qwen3-0.6B-Base. Study 2/4 also use Kumru (Mistral) and Study 4 CroissantLLM (Llama). Never interchange states between models.
 - Qwen3 uses standard GQA transformer blocks. Qwen3.5 uses hybrid Gated DeltaNet and gated full attention (3:1). Residual patching remains feasible; attention-head analysis and state/cache interventions need architecture-specific checks.
 - [Qwen-Scope](https://huggingface.co/collections/Qwen/qwen-scope) provides pretrained residual-stream SAEs for Qwen3-1.7B-Base. Use only if feature-level work is justified.
 - Check baseline competence and no-op hook parity before interpreting interventions. Use identical logical instances and equivalent prompts. Record base vs post-trained status. Do not select by desired patching result.
@@ -61,5 +61,5 @@
 - Separate probe evidence from causal evidence. Do not infer identical circuits from shared information. Do not infer pretraining causality from unmatched models.
 - Set thresholds, exclusion rules and analysis choices on development data before held-out evaluation.
 - Record model revision, dataset seed, prompt/template version, library versions, dtype, hardware and intervention settings. Save per-example metrics and aggregate results. Keep large weights/caches outside Git. Publish compact reviewable aggregate results under the study directory.
-- Studies 1–4 reuse Study 1's runner and patching engine. Study 0 uses read-only hidden-state extraction and a separate fictional-rule benchmark. Shared CLI/probes/analysis live in research_shared. Keep separate run directories per study, model and config.
+- Studies 1–4 reuse Study 1's runner and patching engine. Study 0 uses read-only hidden-state extraction and a separate fictional-rule benchmark. Study 0B uses a separate environment and released bilingual safety benchmark; use only read-only observational analysis and keep the raw responses, fitted safety probes and activations private. Shared CLI/probes/analysis live in research_shared. Keep separate run directories per study, model and config.
 - Run small tests before full sweeps. Report failures, null results and untested claims. Keep handoff notes factual: status, changed files, evidence, next step.
