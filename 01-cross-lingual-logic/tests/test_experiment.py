@@ -1,7 +1,7 @@
 import numpy as np
 import torch
 
-from logic_study.analysis import cluster_bootstrap
+from logic_study.analysis import baseline_summary, cluster_bootstrap
 from logic_study.data import generate, rows
 from logic_study.experiment import margin, select_cases, donor_for, random_replacement
 
@@ -31,3 +31,15 @@ def test_selection_and_controls():
     rand = random_replacement(clean, corrupt, 42)
     torch.testing.assert_close((rand - corrupt).norm(), (clean - corrupt).norm())
     torch.testing.assert_close(rand, random_replacement(clean, corrupt, 42))
+
+
+def test_baseline_summary_ties_and_cluster_ci():
+    records = [dict(id=id_, split="dev", language="en", family="modus_ponens",
+                    condition="clean", outcome="entailed", tokens=10, answer="A",
+                    prediction=prediction, logits=logits)
+               for id_, prediction, logits in [("a", "A", [2, 2, 0]), ("a", "A", [2, 0, 0]),
+                                                ("b", "B", [0, 1, 0]), ("b", "B", [0, 1, 0])]]
+    summary = baseline_summary(records, seed=42, n_boot=100)[0]
+    assert summary["accuracy"] == 0.5 and summary["n_ids"] == 2
+    assert summary["top_logit_tie_rate"] == 0.25
+    assert summary["accuracy_lo"] == 0 and summary["accuracy_hi"] == 1

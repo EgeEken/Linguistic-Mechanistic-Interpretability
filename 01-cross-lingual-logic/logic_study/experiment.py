@@ -209,16 +209,31 @@ def patch(args, dataset, directory, row_builder=rows, formats=LANGUAGES, paired=
     # Check the actual model, not just the hook implementation.
     sample = jobs[0]
     item = sample["target_item"]
-    plain, states = runner.forward([item], capture=layers)
+    plain, _ = runner.forward([item])
+    captured, states = runner.forward([item], capture=layers)
     toler = 0.08 if dtype == "bfloat16" else 0.03 if dtype == "float16" else 0.0001
+    checks = []
+
+    def compare(name, a, b, atol, rtol):
+        a, b = a.float(), b.float()
+        checks.append({"check": name, "max_abs_difference": float((a - b).abs().max()),
+                       "relative_l2": float((a - b).norm() / a.norm().clamp_min(1e-12)),
+                       "atol": atol, "rtol": rtol,
+                       "passed": bool(torch.allclose(a, b, atol=atol, rtol=rtol))})
+
+    compare("capture_vs_no_hook_logits", plain, captured, toler, 0)
     for layer in layers:
-        torch.testing.assert_close(states[layer][0].float(), cache[sample["corrupt_key"]][layer].float(),
-                                   atol=toler, rtol=toler)
+        compare(f"prefix_vs_full_layer_{layer}", states[layer][0],
+                cache[sample["corrupt_key"]][layer], toler, toler)
         identical, _ = runner.forward([item], patch_layer=layer, replacements=states[layer])
-        torch.testing.assert_close(plain, identical, atol=toler, rtol=0)
+        compare(f"identity_logits_layer_{layer}", plain, identical, toler, 0)
     final, _ = runner.forward([item], patch_layer=n - 1,
                               replacements=cache[sample["clean_key"]][n - 1].unsqueeze(0))
-    torch.testing.assert_close(plain, final, atol=toler, rtol=0)
+    compare("final_layer_null_logits", plain, final, toler, 0)
+    write_json(directory / "sanity_checks.json", {"dtype": dtype, "checks": checks})
+    failed = [check["check"] for check in checks if not check["passed"]]
+    if failed:
+        raise ValueError(f"Model sanity checks failed: {failed}; see sanity_checks.json")
     print(f"Sanity checks passed; {len(cases)} cases, {len(jobs)} language-pair jobs, {len(layers)} layers", flush=True)
     patch_dir = directory / "patches"
     patch_dir.mkdir(exist_ok=True)
@@ -263,7 +278,7 @@ def patch(args, dataset, directory, row_builder=rows, formats=LANGUAGES, paired=
                 print(f"Layer {layer}: {len(output)}/{len(tasks)} interventions", flush=True)
         temp = path.with_suffix(".tmp")
         with temp.open("w", newline="", encoding="utf-8") as f:
-            writer = csv.DictWriter(f, fieldnames=list(output[0]))
+            writer = csv.DictWriter(f, fieldnames=list(output[0]), lineterminator="\n")
             writer.writeheader()
             writer.writerows(output)
         temp.replace(path)

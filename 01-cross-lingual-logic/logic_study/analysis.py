@@ -10,7 +10,7 @@ def write_csv(path, rows):
     if not rows:
         return
     with path.open("w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
@@ -44,17 +44,21 @@ def cluster_bootstrap(rows, value, statistic, seed=42, n_boot=1000):
             "hi": None if ci[1] is None else float(ci[1]), "n_ids": len(groups)}
 
 
-def baseline_summary(records):
+def baseline_summary(records, seed=42, n_boot=1000):
     output = []
     for fields in [("split", "language"), ("split", "language", "family"),
                    ("split", "language", "condition"), ("split", "language", "outcome")]:
         for keys, group in sorted(group_by(records, fields).items()):
             correct = [r["prediction"] == r["answer"] for r in group]
+            ci = cluster_bootstrap(group, lambda r: [float(r["prediction"] == r["answer"])],
+                                   lambda s: float(s[0] / s[-1]), seed, n_boot)
             recalls = [np.mean([r["prediction"] == r["answer"] for r in group if r["outcome"] == outcome])
                        for outcome in OUTCOMES if any(r["outcome"] == outcome for r in group)]
             output.append({
                 **{field: dict(zip(fields, keys)).get(field, "all") for field in ("split", "language", "family", "condition", "outcome")},
-                "n": len(group), "accuracy": float(np.mean(correct)),
+                "n": len(group), "n_ids": ci["n_ids"], "accuracy": float(np.mean(correct)),
+                "accuracy_lo": ci["lo"], "accuracy_hi": ci["hi"],
+                "top_logit_tie_rate": float(np.mean([r["logits"].count(max(r["logits"])) > 1 for r in group])),
                 "macro_recall_present_classes": float(np.mean(recalls)),
                 "mean_tokens": float(np.mean([r["tokens"] for r in group])),
             })
@@ -228,7 +232,7 @@ def plots(directory, baseline, summary, config):
 
 
 def analyze(directory, seed=42, n_boot=1000):
-    baseline = baseline_summary(read_json(directory / "baseline.json")["records"])
+    baseline = baseline_summary(read_json(directory / "baseline.json")["records"], seed, n_boot)
     write_csv(directory / "baseline_summary.csv", baseline)
     patches = read_patches(directory)
     if not patches:

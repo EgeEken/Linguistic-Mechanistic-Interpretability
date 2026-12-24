@@ -54,3 +54,24 @@ Transfer inserts a clean premise state. Same-premise control inserts a corrupted
 Recovery is sum(patched margin - corrupt margin) / sum(clean margin - corrupt margin). Margins compare the clean label to logsumexp of the other two labels. Aggregate first; nonpositive denominators produce missing recovery. Confidence intervals resample underlying logical instance IDs. The H1 contrast uses the fixed middle layer and a [0.8, 1.2] ratio margin. H2 uses the first quarter of layers and reports a subset matched on token-length gaps (8-token tolerance); this is approximate matching, not causal isolation of morphology. H3 requires both continuations to be eligible with different clean answers, and compares the smaller of their two advantages over unrelated controls. A positive effect at both continuations supports premise transfer rather than fixed answer copying.
 
 The competence-selected subset is not representative of all problems. Check full baseline accuracy, number of selected cases, control effects, denominator and intervals. Low-accuracy override or all-selection runs are exploratory. The pilot is for feasibility; do not tune thresholds on held-out results. No external translated benchmark, attention-head scan or SAE analysis in this initial version.
+
+## Cloud CPU feasibility run (December 2026)
+
+The published [report](REPORT.md) describes the reduced experiment, which is not the full pilot. Use Python 3.12 and the validated installed-package pins in `requirements-cloud-cpu.txt` rather than the root CUDA dependency configuration on CPU. From the repository root:
+
+```sh
+python -m venv .venv
+. .venv/bin/activate
+uv pip install -r 01-cross-lingual-logic/requirements-cloud-cpu.txt
+uv pip check
+python -m pytest -q
+export OMP_NUM_THREADS=9 MKL_NUM_THREADS=9 OPENBLAS_NUM_THREADS=1
+cd 01-cross-lingual-logic
+python -m logic_study run --profile smoke --run-dir runs/cloud-smoke --model Qwen/Qwen3-0.6B-Base --revision da87bfb608c14b7cf20ba1ce41287e8de496c0cd --device cpu --dtype bfloat16 --batch-size 8 --n-dev 5 --n-test 10 --max-instances 1 --selection all --allow-low-accuracy
+python -m logic_study run --profile pilot --run-dir runs/cloud-pilot --model Qwen/Qwen3-1.7B-Base --revision ea980cb0a6c2ae4b936e82123acc929f1cec04c1 --device cpu --dtype bfloat16 --batch-size 8 --n-dev 10 --n-test 15 --max-instances 4 --layer-stride 14
+python validate_real_model.py --output runs/precision-checks.json
+python export_cloud_results.py --run runs/cloud-smoke --output results/cloud-2026-12-24
+python export_cloud_results.py --run runs/cloud-pilot --output results/cloud-2026-12-24
+```
+
+The BF16 smoke is expected to stop at the prefix/full state check on the tested CPU; do not lower the check tolerance. The FP32 smoke replay completed all 216 exploratory interventions. For a precision-correct smoke, replace `--dtype bfloat16` and `--run-dir runs/cloud-smoke` with `--dtype float32` and `--run-dir runs/cloud-smoke-fp32`. Export with `python export_cloud_results.py --run runs/cloud-smoke-fp32 --output results/cloud-2026-12-24/smoke-fp32`. The primary pilot is expected to stop at the 60% development gate. Do not override this gate for research. `sanity_checks.json` records actual control errors even on failure. `baseline_summary.csv` includes ID-bootstrap accuracy intervals and top-logit tie rate. Open `cloud-results.ipynb` from this study directory; it reads committed compact results. Run the default cells without downloading models. Full inference is optional, via the commands above. The root CUDA `uv.lock` remains unvalidated (no CUDA in cloud).

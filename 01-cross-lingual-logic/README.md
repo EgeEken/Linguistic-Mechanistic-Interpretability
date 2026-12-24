@@ -42,6 +42,10 @@ H3: Patches of a premise change downstream conclusions as expected when the rema
 
 A successful patch at the final answer position alone would be fairly uninteresting, since it could just be copying the answer. Even successful premise transfer would show shared usable information, not necessarily identical full reasoning circuits.
 
+## Preliminary evidence (December 2026)
+
+The reduced CPU pilot on Qwen3-1.7B-Base failed the prespecified 60% development competence gate in English, French and Turkish (25.0%, 27.5%, 22.5%). No held-out continuation was correct in all six clean/corrupt language prompts. The causal hypotheses remain untested. See the [report](REPORT.md) and [executed notebook](cloud-results.ipynb) for results, uncertainty and numerical validation.
+
 ## Running the experiment
 
 [Setup, test commands and result files](RUN.md). Start with the smoke run, then the 1.7B pilot. The initial implementation covers the generated benchmark and residual-stream patching; ProofWriter and finer circuit analysis are follow-up experiments.

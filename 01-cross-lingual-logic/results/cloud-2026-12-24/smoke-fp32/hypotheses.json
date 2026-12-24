@@ -1,0 +1,63 @@
+{
+  "H1_cross_within_ratio": {
+    "estimate": null,
+    "lo": null,
+    "hi": null,
+    "n_ids": 1,
+    "layer": 14,
+    "equivalence_margin": [
+      0.8,
+      1.2
+    ],
+    "equivalent": null
+  },
+  "H2_fr_minus_tr_recovery": {
+    "all": {
+      "estimate": null,
+      "lo": null,
+      "hi": null,
+      "n_ids": 1
+    },
+    "length_matched": {
+      "estimate": null,
+      "lo": null,
+      "hi": null,
+      "n_ids": 0
+    },
+    "length_gap_tolerance_tokens": 8
+  },
+  "H3_paired_continuations": {
+    "layer": 14,
+    "minimum_advantage_over_unrelated": {
+      "estimate": -0.00021252206381383587,
+      "lo": null,
+      "hi": null,
+      "n_ids": 1
+    },
+    "both_effects_positive": {
+      "estimate": 0.0,
+      "lo": null,
+      "hi": null,
+      "n_ids": 1
+    },
+    "both_patched_answers_correct": {
+      "estimate": 0.0,
+      "lo": null,
+      "hi": null,
+      "n_ids": 1
+    }
+  },
+  "exploratory": true,
+  "completed_layers": [
+    0,
+    14,
+    27
+  ],
+  "complete": true,
+  "selection": {
+    "total_cases": 20,
+    "eligible_cases": 20,
+    "selected_cases": 2,
+    "selected_ids": 1
+  }
+}

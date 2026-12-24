@@ -1,0 +1,69 @@
+{
+  "baseline": {
+    "dataset_hash": "aa5d754cc51f3e906e3df9eb54f64fbb34655226b06550b60ae071b13c4cf677",
+    "model": "Qwen/Qwen3-0.6B-Base",
+    "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+    "dtype": "float32",
+    "device": "cpu",
+    "hardware": "cpu",
+    "versions": {
+      "torch": "2.8.0+cpu",
+      "transformers": "4.57.6",
+      "numpy": "2.5.5"
+    },
+    "n_layers": 28,
+    "label_ids": [
+      362,
+      425,
+      356
+    ],
+    "batch_size": 8,
+    "formats": [
+      "en",
+      "fr",
+      "tr"
+    ]
+  },
+  "selection": {
+    "total_cases": 20,
+    "eligible_cases": 20,
+    "selected_cases": 2,
+    "selected_ids": 1
+  },
+  "selection_mode": "all",
+  "dev_accuracy": {
+    "en": 0.3,
+    "fr": 0.35,
+    "tr": 0.3
+  },
+  "min_dev_accuracy": 0.6,
+  "exploratory": true,
+  "seed": 42,
+  "layers": [
+    0,
+    14,
+    27
+  ],
+  "cases": [
+    [
+      "test-00007",
+      0
+    ],
+    [
+      "test-00007",
+      1
+    ]
+  ],
+  "controls": [
+    "transfer",
+    "same_premise",
+    "unrelated",
+    "random"
+  ],
+  "formats": [
+    "en",
+    "fr",
+    "tr"
+  ],
+  "paired": false
+}

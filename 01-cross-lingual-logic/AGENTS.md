@@ -1,6 +1,6 @@
 # AGENTS.md
 
-**Status: backlog.** Do not start new implementation or experiments until the user explicitly resumes this study. Preserve the current pipeline and instructions.
+**Status: active, resumed 2026-12-24.** Reduced cloud smoke and primary pilot baselines complete. Both fail the 60% development gate and have zero eligible continuations. Read REPORT.md before further experiments.
 
 Read root AGENTS.md, README.md and RUN.md. Study 1 owns the canonical logical dataset and shared patching runner. Maintain compatibility with Studies 2–4.
 
@@ -28,4 +28,4 @@ Read root AGENTS.md, README.md and RUN.md. Study 1 owns the canonical logical da
 
 - Record run ID, model revision, dataset hash, thresholds, runtime/VRAM, failed checks, artifact paths, measured effects and CIs.
 - Link each finding to next experiment and explicit falsifier. Update README only with verified findings. Keep raw outputs outside Git; commit concise result tables and figures at the end of each pass.
-- Pending: local dependency lock, pytest, real-model smoke/pilot; ProofWriter external validation and finer circuit localization remain follow-ups.
+- CPU tests and real-model baseline runs complete. CPU BF16 smoke failed the prefix check; FP32 development diagnostics and the complete 216-intervention exploratory smoke passed. The smoke has one independent ID and a negative aggregate denominator. Do not relax tolerances or competence gates to continue. Next: improve development competence in a new prompt version, freeze a fresh holdout, validate precision, and rerun. CUDA dependency lock, ProofWriter validation and finer circuit localization remain pending.

@@ -46,6 +46,9 @@ def test_pipeline_and_resume(tmp_path, monkeypatch):
     assert result["complete"] and result["exploratory"]
     assert result["selection"]["selected_ids"] == 2
     assert config["layers"] == [0, 1, 2]
+    checks = read_json(tmp_path / "sanity_checks.json")["checks"]
+    assert all(check["passed"] for check in checks)
+    assert any(check["check"] == "final_layer_null_logits" for check in checks)
     files = list((tmp_path / "patches").glob("*.csv"))
     assert len(files) == 3
     before = {f.name: f.read_bytes() for f in files}

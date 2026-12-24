@@ -52,14 +52,17 @@ def main():
             write_json(data_path, dataset)
         print(f"Dataset: {args.n_dev} development + {args.n_test} test instances")
     if args.stage in ("baseline", "run"):
-        from .experiment import baseline, dataset_hash
+        from .experiment import baseline, dataset_hash, resolve_device
         dataset = read_json(data_path)
         if not baseline_path.exists():
             baseline(args, dataset, directory)
         else:
             meta = read_json(baseline_path)["meta"]
-            if meta["model"] != args.model or meta["dataset_hash"] != dataset_hash(dataset):
-                parser.error("Existing baseline does not match model/dataset")
+            device, dtype = resolve_device(args.device, args.dtype)
+            if (meta["model"] != args.model or meta["dataset_hash"] != dataset_hash(dataset)
+                    or (args.revision != "main" and meta["revision"] != args.revision)
+                    or (meta["device"], meta["dtype"], meta["batch_size"]) != (device, dtype, args.batch_size)):
+                parser.error("Existing baseline does not match model, dataset or inference settings")
             print("Using existing baseline")
     if args.stage in ("patch", "run"):
         from .experiment import patch

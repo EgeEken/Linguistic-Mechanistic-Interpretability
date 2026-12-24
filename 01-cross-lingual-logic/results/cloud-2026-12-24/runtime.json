@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-24",
+  "hardware": {
+    "cpu": "AMD EPYC 9V45",
+    "logical_cpus_available": 9,
+    "ram_gib": 9.7,
+    "initial_free_disk_gib": 19,
+    "cuda_available": false
+  },
+  "python": "3.12.16",
+  "torch_threads": 9,
+  "batch_size": 8,
+  "dataset_seed": 42,
+  "bootstrap_seed": 42,
+  "bootstrap_draws": 1000,
+  "initial_tests_passed": 16,
+  "final_tests_passed": 17,
+  "cpu_dependency_check": "pass; pinned requirements resolved in dry run",
+  "root_cuda_lock": "not validated",
+  "benchmark": {
+    "0.6B_mixed_8_bf16_seconds": 2.990173233,
+    "1.7B_en_8_bf16_seconds": 4.647716421,
+    "1.7B_en_uncached_tokens_per_second": 448.39224497,
+    "rejected_demo_cache_max_logit_difference": 0.25
+  },
+  "runs": {
+    "cloud-smoke": {
+      "wall_seconds": 72.839,
+      "baseline_prompts": 180,
+      "patch_rows": 0,
+      "status": "BF16 prefix check failed"
+    },
+    "cloud-pilot": {
+      "wall_seconds": 233.014,
+      "baseline_prompts": 300,
+      "patch_rows": 0,
+      "status": "development competence gate failed"
+    },
+    "cloud-smoke-fp32": {
+      "wall_seconds": 335.256,
+      "baseline_prompts": 180,
+      "patch_rows": 216,
+      "status": "complete exploratory integration, failed competence"
+    }
+  },
+  "notebook_execution": "Clean IPython process with sequential cells and saved outputs; Jupyter TCP and IPC sockets unavailable"
+}
