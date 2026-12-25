@@ -41,7 +41,7 @@ def score(m, rows, pad):
 
 
 @torch.inference_mode()
-def run(name):
+def run(name, comparison=False):
     start = time.monotonic()
     tok, m = load(name)
     toy = [dict(id='00', context_a='Ben bugün', context_b='Siz dün sabah',
@@ -54,9 +54,10 @@ def run(name):
         gaps.append(float((direct-lp).abs().max()))
     print(name, 'smoke, max logp error', max(gaps), flush=True)
     assert max(gaps)<0.3
-    items = list(csv.DictReader((ROOT/'pairs.tsv').open(), delimiter='\t'))
+    data = 'comparison' if comparison else 'pairs'
+    items = list(csv.DictReader((ROOT/(data+'.tsv')).open(), delimiter='\t'))
     assert len(set(r['id'] for r in items)) == 60
-    assert list(Counter(r['type'] for r in items).values()) == [10]*6
+    assert list(Counter(r['type'] for r in items).values()) == ([20]*3 if comparison else [10]*6)
     rows = sequences(tok, items)
     out = []
     for i in range(0,len(rows),32):
@@ -66,11 +67,12 @@ def run(name):
             assert len(v) == len(ids)-p and v.isfinite().all()
             out.append((key,c,e,p,len(v),float(v.sum())))
         print(i, 'elapsed', round(time.monotonic()-start,1), flush=True)
-    with (ROOT/f'{name}_scores.csv').open('w',newline='') as f:
+    output = name + ('_comparison' if comparison else '')
+    with (ROOT/f'{output}_scores.csv').open('w',newline='') as f:
         writer = csv.writer(f,lineterminator='\n')
         writer.writerow(['id','context','ending','prompt_tokens','target_tokens','logp'])
         writer.writerows(sorted(out))
 
 
 if __name__ == '__main__':
-    run(sys.argv[1])
+    run(sys.argv[1], '--comparison' in sys.argv)

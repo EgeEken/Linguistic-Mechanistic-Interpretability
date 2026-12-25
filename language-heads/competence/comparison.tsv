@@ -1,0 +1,61 @@
+id	type	context_a	context_b	ending_a	ending_b
+EN31	state	The notebook was on the table. Then I put it in the drawer. The notebook is now	The notebook was in the drawer. Then I put it on the table. The notebook is now	in the drawer.	on the table.
+EN32	state	The shop was closed this morning. The owner just came and opened it. The shop is now	The shop was open this morning. The owner just came and closed it. The shop is now	open.	closed.
+EN33	state	The meeting was moved from Tuesday to Friday. The new meeting day is	The meeting was moved from Friday to Tuesday. The new meeting day is	Friday.	Tuesday.
+EN34	state	I wanted tea at first but changed my order to coffee. My final choice was	I wanted coffee at first but changed my order to tea. My final choice was	coffee.	tea.
+EN35	state	We painted the white wall entirely blue. The wall is now	We painted the blue wall entirely white. The wall is now	blue.	white.
+EN36	state	The red team played the blue team. The red team led at halftime but lost the match. The winner was	The red team played the blue team. The blue team led at halftime but lost the match. The winner was	the blue team.	the red team.
+EN37	state	The bottle was full of water. I emptied all the water out. The bottle is now	The bottle was empty. I filled it to the brim with water. The bottle is now	empty.	full.
+EN38	state	The scale first showed five kilos. After adjustment it showed three kilos. The last reading was	The scale first showed three kilos. After adjustment it showed five kilos. The last reading was	three kilos.	five kilos.
+EN39	state	The light was on when I entered the room. I pressed the switch to turn it off. The light is now	The light was off when I entered the room. I pressed the switch to turn it on. The light is now	off.	on.
+EN40	state	I used to live in Izmir. Last month I moved to Ankara. I now live in	I used to live in Ankara. Last month I moved to Izmir. I now live in	Ankara.	Izmir.
+EN41	role	Elif gave Derya a book as a gift. The person who received the book was	Derya gave Elif a book as a gift. The person who received the book was	Derya.	Elif.
+EN42	role	Murat overtook Can and finished first in the race. The winner was	Can overtook Murat and finished first in the race. The winner was	Murat.	Can.
+EN43	role	Deniz called Aslı on the phone. The person who answered was	Aslı called Deniz on the phone. The person who answered was	Aslı.	Deniz.
+EN44	role	The yellow box holds pencils and the green box holds erasers. The box with the pencils is	The green box holds pencils and the yellow box holds erasers. The box with the pencils is	yellow.	green.
+EN45	role	Ece is a doctor and Selin is a lawyer. The one who examines patients is	Selin is a doctor and Ece is a lawyer. The one who examines patients is	Ece.	Selin.
+EN46	role	The person who gave Ali the key was Zeynep. The person who received the key was	The person who gave Zeynep the key was Ali. The person who received the key was	Ali.	Zeynep.
+EN47	role	Bora plays the piano and Cem plays the violin. The one who plays a keyboard instrument is	Cem plays the piano and Bora plays the violin. The one who plays a keyboard instrument is	Bora.	Cem.
+EN48	role	The white cat chased the black cat. The cat that ran away was	The black cat chased the white cat. The cat that ran away was	black.	white.
+EN49	role	Oya is taller than Nil. The shorter of the two is	Nil is taller than Oya. The shorter of the two is	Nil.	Oya.
+EN50	role	The bread came from the market and the cheese from the grocery store. What we bought at the grocery store was	The cheese came from the market and the bread from the grocery store. What we bought at the grocery store was	cheese.	bread.
+EN51	event	I left the wet towel in the hot sun for hours. In the end the towel	I dipped the dry towel in a bucket of water. In the end the towel	dried out.	got wet.
+EN52	event	I kept a bowl of water in the freezer all night. In the morning the bowl contained	I kept a bowl of ice in a warm room all night. In the morning the bowl contained	ice.	liquid water.
+EN53	event	I pumped air into the bicycle tire. As a result the tire	I opened the valve on the bicycle tire and let all the air out. As a result the tire	inflated.	deflated.
+EN54	event	The tea was very hot. I put some ice cubes in it. The temperature of the tea	The tea was cold. I heated it on the stove for a few minutes. The temperature of the tea	fell.	rose.
+EN55	event	The bus left at ten. I arrived at the stop ten minutes early. As a result I	The bus left at ten. I arrived at the stop ten minutes late. As a result I	caught the bus.	missed the bus.
+EN56	event	We put two kilos on the left pan of the scale and one on the right. The heavier pan was	We put one kilo on the left pan of the scale and two on the right. The heavier pan was	the left one.	the right one.
+EN57	event	In broad daylight I opened the thick curtains all the way. The room suddenly became	In broad daylight I closed the thick curtains completely. The room suddenly became	brighter.	darker.
+EN58	event	I began pouring water into an empty glass. The water level in the glass	I began drinking water from a full glass through a straw. The water level in the glass	rose.	fell.
+EN59	event	I spent half of my money. The amount of money I had therefore	I earned as much money as I already had. The amount of money I had therefore	decreased.	increased.
+EN60	event	Everyone in the library started talking loudly at once. The noise level in the room	Everyone in the library stopped talking at once. The noise level in the room	increased.	decreased.
+FR31	state	Le cahier était sur la table. Puis je l'ai mis dans le tiroir. Le cahier est maintenant	Le cahier était dans le tiroir. Puis je l'ai mis sur la table. Le cahier est maintenant	dans le tiroir.	sur la table.
+FR32	state	Le magasin était fermé ce matin. Le propriétaire vient de l'ouvrir. Le magasin est maintenant	Le magasin était ouvert ce matin. Le propriétaire vient de le fermer. Le magasin est maintenant	ouvert.	fermé.
+FR33	state	La réunion prévue mardi a été déplacée à vendredi. Le nouveau jour de la réunion est	La réunion prévue vendredi a été déplacée à mardi. Le nouveau jour de la réunion est	vendredi.	mardi.
+FR34	state	Je voulais du thé mais j'ai changé ma commande pour un café. Mon choix final était	Je voulais du café mais j'ai changé ma commande pour un thé. Mon choix final était	un café.	un thé.
+FR35	state	Nous avons entièrement repeint le mur blanc en bleu. Le mur est maintenant	Nous avons entièrement repeint le mur bleu en blanc. Le mur est maintenant	bleu.	blanc.
+FR36	state	Les rouges ont affronté les bleus. Les rouges menaient à la mi-temps mais ont perdu le match. La victoire revient	Les rouges ont affronté les bleus. Les bleus menaient à la mi-temps mais ont perdu le match. La victoire revient	aux bleus.	aux rouges.
+FR37	state	La bouteille était pleine d'eau. Je l'ai entièrement vidée. La bouteille est maintenant	La bouteille était vide. Je l'ai remplie d'eau à ras bord. La bouteille est maintenant	vide.	pleine.
+FR38	state	La balance indiquait d'abord cinq kilos. Après réglage, elle indiquait trois kilos. La dernière mesure était de	La balance indiquait d'abord trois kilos. Après réglage, elle indiquait cinq kilos. La dernière mesure était de	trois kilos.	cinq kilos.
+FR39	state	La lampe était allumée à mon arrivée. J'ai appuyé sur l'interrupteur pour l'éteindre. La lampe est maintenant	La lampe était éteinte à mon arrivée. J'ai appuyé sur l'interrupteur pour l'allumer. La lampe est maintenant	éteinte.	allumée.
+FR40	state	Avant, j'habitais à Izmir. Le mois dernier, j'ai déménagé à Ankara. Maintenant, j'habite à	Avant, j'habitais à Ankara. Le mois dernier, j'ai déménagé à Izmir. Maintenant, j'habite à	Ankara.	Izmir.
+FR41	role	Elif a offert un livre à Derya. La personne qui a reçu le livre était	Derya a offert un livre à Elif. La personne qui a reçu le livre était	Derya.	Elif.
+FR42	role	Murat a dépassé Can et a terminé la course en tête. La victoire revient à	Can a dépassé Murat et a terminé la course en tête. La victoire revient à	Murat.	Can.
+FR43	role	Deniz a téléphoné à Aslı. La personne qui a décroché était	Aslı a téléphoné à Deniz. La personne qui a décroché était	Aslı.	Deniz.
+FR44	role	La boîte jaune contient des crayons et la boîte verte des gommes. La boîte qui contient les crayons est	La boîte verte contient des crayons et la boîte jaune des gommes. La boîte qui contient les crayons est	jaune.	verte.
+FR45	role	Ece est médecin et Selin est avocate. Celle qui examine les patients est	Selin est médecin et Ece est avocate. Celle qui examine les patients est	Ece.	Selin.
+FR46	role	La personne qui a donné la clé à Ali était Zeynep. La personne qui a reçu la clé était	La personne qui a donné la clé à Zeynep était Ali. La personne qui a reçu la clé était	Ali.	Zeynep.
+FR47	role	Bora joue du piano et Cem du violon. Celui qui joue d'un instrument à clavier est	Cem joue du piano et Bora du violon. Celui qui joue d'un instrument à clavier est	Bora.	Cem.
+FR48	role	Le chat blanc a poursuivi le chat noir. Le chat qui a pris la fuite était	Le chat noir a poursuivi le chat blanc. Le chat qui a pris la fuite était	noir.	blanc.
+FR49	role	Oya est plus grande que Nil. La plus petite des deux est	Nil est plus grande qu'Oya. La plus petite des deux est	Nil.	Oya.
+FR50	role	Le pain vient du marché et le fromage de l'épicerie. À l'épicerie, nous avons acheté	Le fromage vient du marché et le pain de l'épicerie. À l'épicerie, nous avons acheté	du fromage.	du pain.
+FR51	event	J'ai laissé la serviette mouillée en plein soleil pendant des heures. La serviette a fini par	J'ai plongé la serviette sèche dans un seau d'eau. La serviette a fini par	sécher.	se mouiller.
+FR52	event	J'ai laissé un bol d'eau au congélateur toute la nuit. Le matin, le bol contenait	J'ai laissé un bol de glaçons dans une pièce chaude toute la nuit. Le matin, le bol contenait	de la glace.	de l'eau liquide.
+FR53	event	J'ai gonflé le pneu du vélo avec une pompe. Le pneu a donc	J'ai ouvert la valve du pneu du vélo pour laisser sortir tout l'air. Le pneu a donc	pris du volume.	perdu du volume.
+FR54	event	Le thé était très chaud. J'y ai mis des glaçons. La température du thé a	Le thé était froid. Je l'ai réchauffé sur la cuisinière. La température du thé a	baissé.	augmenté.
+FR55	event	Le bus est parti à dix heures. Je suis arrivé à l'arrêt dix minutes en avance. J'ai donc	Le bus est parti à dix heures. Je suis arrivé à l'arrêt dix minutes en retard. J'ai donc	eu mon bus.	raté mon bus.
+FR56	event	Nous avons mis deux kilos sur le plateau gauche et un sur le plateau droit. Le plateau le plus lourd était	Nous avons mis un kilo sur le plateau gauche et deux sur le plateau droit. Le plateau le plus lourd était	celui de gauche.	celui de droite.
+FR57	event	En plein jour, j'ai ouvert en grand les rideaux épais. La pièce est soudain devenue	En plein jour, j'ai complètement fermé les rideaux épais. La pièce est soudain devenue	plus claire.	plus sombre.
+FR58	event	J'ai commencé à verser de l'eau dans un verre vide. Le niveau d'eau dans le verre a	J'ai commencé à boire à la paille dans un verre plein. Le niveau d'eau dans le verre a	augmenté.	baissé.
+FR59	event	J'ai dépensé la moitié de mon argent. La somme dont je disposais a donc	J'ai gagné autant d'argent que j'en avais déjà. La somme dont je disposais a donc	diminué.	augmenté.
+FR60	event	Tout le monde dans la bibliothèque a commencé à parler fort en même temps. Le niveau sonore a	Tout le monde dans la bibliothèque a cessé de parler en même temps. Le niveau sonore a	augmenté.	diminué.
