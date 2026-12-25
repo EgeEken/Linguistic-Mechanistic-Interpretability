@@ -1,5 +1,11 @@
 # Which experiment deserves a hands-on notebook?
 
+## Check the Turkish baseline first
+
+The [competence audit](competence/RESULTS.md) changes the priority of this plan. Gaperon kept the same answer across every subject and possessive reversal and passed only one of 30 context pairs in both directions. Start with the [blind review](competence/README.md) and [contrastive notebook](Competence.ipynb). Check each label, then test new verbs and contexts with a fixed grammar and contextual competence gate. Use matched Gaperon and Qwen baselines.
+
+The interaction study below is conditional on a validated behavior. Until then, its outcome describes loss on observed tokens. Do not present it as a mechanism for understanding Turkish.
+
 ## Lead with the interaction, then test what it means
 
 **Recommended question.** Why does removing L11H12 barely change predictions on its own, yet substantially worsen Turkish prediction when L11H14 and L9H10 are unavailable?

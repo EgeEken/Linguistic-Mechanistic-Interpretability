@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metin devamı değerlendirmesi</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px;max-width:1080px;font:16px/1.5 system-ui;color:#172e37;background:#f6f7f3}
+header,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+h1{font-size:23px;margin:0}button,select,.file{border:1px solid #b5c5c4;background:white;border-radius:6px;padding:8px 12px;color:#213e45;font:inherit;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}#next{background:#095d57;color:white}#meter{width:100%;accent-color:#095d57}
+article{background:white;border:1px solid #d5dfde;padding:20px;border-radius:10px;min-width:0}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:15px 0}
+#prompt,.text{font:21px/1.5 Georgia,serif;overflow-wrap:anywhere;white-space:pre-wrap}
+#prompt{border-left:4px solid #19766b;padding:0 16px}.text{min-height:160px}
+small,.hint{color:#48616b;font-size:14px}.row{margin-bottom:10px}
+.row label{padding:5px 8px;display:inline-block}label:has(input:checked){background:#d7ede8;border-radius:6px}
+label,summary{cursor:pointer}textarea{width:100%;padding:8px;font:inherit;resize:vertical;border:1px solid #b5c5c4;border-radius:6px}
+details{margin:14px 0}strong,summary{color:#095d57}#status{font-size:14px}
+@media(max-width:750px){main{grid-template-columns:1fr}body{padding:14px}.text{min-height:0}article{padding:14px}}
+</style>
+<header><h1>Metin devamı değerlendirmesi</h1><span id="status"></span></header>
+<progress id="meter" max="60" value="0"></progress>
+<details open><summary>Puanlama ölçütleri</summary>
+<p>Her iki devamı da başlangıç metnine ekleyerek okuyun. Model sırası her örnekte yeniden belirlenir. İlk 36 örnek Türkçe, sonraki 12 İngilizce, son 12 Fransızca.</p>
+<div><b>Dil bilgisi</b> — 0 anlaşılmıyor veya ciddi hatalar var · 1 yerel hatalar var · 2 doğal ve dil bilgisine uygun</div>
+<div><b>Bağlam</b> — 0 alakasız veya çelişkili · 1 kısmen uyumlu · 2 önceki metinle tutarlı</div>
+<div><b>İlerleme</b> — 0 anlamsız veya tamamen tekrarlı · 1 sınırlı katkı · 2 anlamlı yeni bilgi veya olay</div>
+<p class="hint">Uzunluk sınırında yarım kalan son sözcüğü tek başına hata saymayın. Değerlendirilemeyen bir boyut için “—” seçin. Dil değişimini ve tekrarı ayrıca işaretleyin. Puanlar tarayıcıda tutulur. Dosyayı kapatmadan önce kaydedin.</p>
+</details>
+<nav><button id="prev">← Önceki</button><select id="pick" aria-label="Örnek"></select><button id="next">Sonraki →</button></nav>
+<p id="prompt"></p><main></main>
+<footer><button id="save">Puanları kaydet</button> <label class="file">Dosyadan yükle<input hidden type="file" id="load" accept=".json"></label>
+<p class="hint">Dosya yalnızca yerel olarak işlenir. Kaydedilen JSON dosyasında örnek numarası, A/B etiketi, puanlar ve notlar bulunur.</p></footer>
+<script>
+const pages=/*PAGES*/;
+const el=id=>document.getElementById(id), storageKey='turkish-audit-731-v1';
+let scores={}, index=0;
+try {scores=JSON.parse(localStorage.getItem(storageKey))||{}} catch {}
+const key=p=>p.lang+p.id;
+const dims=['Dil bilgisi','Bağlam','İlerleme'];
+function update(){
+  let count=0;
+  pages.forEach((p,i)=>{
+    const done=['A','B'].every(k=>dims.every((_,j)=>scores[key(p)+k]?.['d'+j]!==undefined));
+    count+=Number(done);
+    el('pick').options[i].text=(done?'✓ ':'')+p.lang+' '+p.id+' · '+p.genre;
+  });
+  el('meter').value=count;
+  el('status').textContent=count+' / '+pages.length+' tamamlandı';
+  try {localStorage.setItem(storageKey,JSON.stringify(scores))} catch {el('status').textContent+=' · Dosyaya kaydedin'}
+}
+function render(i){
+  index=i; const p=pages[i]; el('pick').selectedIndex=i;
+  el('prev').disabled=i===0;el('next').disabled=i===pages.length-1;
+  el('prompt').textContent=p.prompt;
+  const main=document.querySelector('main'); main.replaceChildren();
+  for(const k of ['A','B']){
+    const entry=key(p)+k, r=scores[entry]??={};
+    const card=document.createElement('article');
+    card.innerHTML='<header><strong></strong><small></small></header><p class="text"></p>';
+    card.querySelector('strong').textContent=k;
+    card.querySelector('small').textContent=p[k].end==='EOS'?'Model durdu':'Uzunluk sınırı';
+    card.querySelector('.text').textContent=p[k].text||'〔Boş çıktı〕';
+    dims.forEach((name,j)=>{
+      const row=document.createElement('div');row.className='row';row.textContent=name;
+      const group=document.createElement('div');
+      for(const value of ['0','1','2','—']){
+        const label=document.createElement('label'), input=document.createElement('input');
+        input.type='radio';input.name=entry+'d'+j;input.value=value;input.checked=r['d'+j]===value;
+        input.onchange=()=>{r['d'+j]=value;update()};
+        label.append(input,value);group.append(label);
+      }
+      row.append(group);card.append(row);
+    });
+    for(const [field,title] of [['switch','Dil değişimi'],['repeat','Tekrar']]){
+      const label=document.createElement('label'), input=document.createElement('input');
+      input.type='checkbox';input.checked=!!r[field];input.onchange=()=>{r[field]=input.checked;update()};
+      label.append(input,title+' ');card.append(label);
+    }
+    const note=document.createElement('textarea');note.placeholder='Notlar';note.value=r.notes||'';
+    note.oninput=()=>{r.notes=note.value;update()};card.append(note);main.append(card);
+  }
+  update();
+}
+pages.forEach(()=>el('pick').add(new Option()));
+el('pick').onchange=e=>render(e.target.selectedIndex);
+el('prev').onclick=()=>render(index-1);el('next').onclick=()=>render(index+1);
+el('save').onclick=()=>{
+  const a=document.createElement('a');a.download='puanlar.json';
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({audit:storageKey,scores},null,2)],{type:'application/json'}));
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+el('load').onchange=async e=>{
+  try {
+    const data=JSON.parse(await e.target.files[0].text());
+    if(data.audit!==storageKey||!data.scores||typeof data.scores!=='object'||Array.isArray(data.scores)||
+       !Object.entries(data.scores).every(([k,r])=>pages.some(p=>k===key(p)+'A'||k===key(p)+'B')&&r&&typeof r==='object'))throw Error();
+    if(confirm('Mevcut puanlar bu dosyadakilerle değiştirilsin mi?')){scores=data.scores;render(index)}
+  } catch {alert('Dosya okunamadı.')}
+  e.target.value='';
+};
+render(0);
+</script>
+</html>

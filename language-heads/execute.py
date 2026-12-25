@@ -27,7 +27,8 @@ for cell in nb.cells:
         cell.outputs.append(nbformat.v4.new_output('display_data', data=obj.data, metadata=obj.metadata))
 km.shutdown_kernel()
 nbformat.validate(nb)
-assert sum('image/png' in o.get('data', {}) for c in nb.cells for o in c.get('outputs', [])) == (5 if path.name == "Followup.ipynb" else 2)
+expected = {'Gaperon.ipynb': 2, 'Followup.ipynb': 5, 'Competence.ipynb': 1}
+assert sum('image/png' in o.get('data', {}) for c in nb.cells for o in c.get('outputs', [])) == expected[path.name]
 if os.getenv('SMOKE') != '1':
     nbformat.write(nb, path)
 print('Executed', number, 'cells')

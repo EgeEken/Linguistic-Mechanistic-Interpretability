@@ -1,5 +1,13 @@
 # Turkish prediction depends on a combination of attention heads
 
+## Baseline update · 25 December 2026
+
+**Pause the proposed circuit follow-up.** In a separate baseline audit Gaperon scored 34/60 on Turkish grammar and 25/60 on contextual fit. Qwen3-1.7B-Base scored 49/60 and 36/60. Only four grammar pairs changed correctly in both directions for Gaperon, all involving case. Repetition and incoherence were visible in the generated text. Native ratings remain pending. The effects below measure teacher-forced token prediction and cannot by themselves establish Turkish comprehension.
+
+[Blind continuations](competence/README.md) · [Full baseline results and limitations](competence/RESULTS.md) · [Executed audit](Competence.ipynb) · [Comparison figure](competence/choices.png)
+
+## Previous intervention study
+
 **Gaperon-1125-1B · natural-language follow-up · 25 December 2026**
 
 On 64 fresh aligned articles, removing the same four heads damaged ongoing Turkish prediction much more than English or French prediction. The difference persisted at earlier context positions and under controls for baseline difficulty. **L11H12 and L11H14 were more damaging together than their separate effects suggest.** L9H10 increased that cost further. This is the best lead for a hands-on notebook.

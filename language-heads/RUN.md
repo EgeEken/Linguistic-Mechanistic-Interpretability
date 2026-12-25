@@ -2,6 +2,44 @@
 
 Run in language-heads/ on Linux x86-64. [Followup.ipynb](Followup.ipynb) is the executed follow-up analysis. The article measurements are public. Model weights, SAE weights, token sequences, per-position residuals and key/value caches are excluded. [The pilot](PILOT.md) and its commands remain below.
 
+## Turkish competence audit
+
+Work in language-heads/ with the same CPU lock. The [executed notebook](Competence.ipynb) reads the published measurements. The smoke profile checks the same small input tables with 200 resamples and skips writes. Full execution uses 10,000 resamples. Neither requires weights.
+
+```bash
+uv sync --locked --python 3.12
+SMOKE=1 NOTEBOOK=Competence.ipynb uv run --locked python execute.py
+NOTEBOOK=Competence.ipynb uv run --locked python execute.py
+```
+
+[Review the continuations](competence/README.md) before reading the keyed data. Download review.html and open it locally for scoring. A native review is pending. Keep local ratings private.
+
+### Repeat model inference
+
+Use the following sequence for a fresh run. The scripts use local directories from GAPERON and QWEN if set. Otherwise they use the pinned Hub snapshots. The cloud run downloaded the five required files per model from the pinned revisions and used local paths. With a fresh cache, allow approximately 6.5 GB for these two models. No SAE or FLORES download is needed.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+uv run --locked python competence/generate.py gaperon
+uv run --locked python competence/generate.py qwen
+uv run --locked python competence/score.py gaperon
+uv run --locked python competence/score.py qwen
+uv run --locked python competence/score.py gaperon --comparison
+uv run --locked python competence/review.py
+uv run --locked python competence/checks.py
+NOTEBOOK=Competence.ipynb uv run --locked python execute.py
+```
+
+- [model.py](competence/model.py) pins the two source revisions. It checks SHA-256 for weights and tokenizer before loading. Gaperon uses the verified step-880000 snapshot documented below. [Qwen3-1.7B-Base](https://huggingface.co/Qwen/Qwen3-1.7B-Base/tree/ea980cb0a6c2ae4b936e82123acc929f1cec04c1) uses revision `ea980cb0a6c2ae4b936e82123acc929f1cec04c1`. Its weight SHA-256 is `6df85b39330e5a425ee36253d0f894e4387e4f0a15b9c53cb467d668e6b3a841`.
+- [generate.py](competence/generate.py) uses 20 left-padded prompts per batch, sorted by token count. Greedy generation stops at EOS or 48 new tokens. It uses default input special tokens, no chat template, no sampling or anti-repetition adjustment. Only the prompt, padding and terminal EOS are omitted from the decoded output. Preserve leading spaces, fragments and empty responses. [review.py](competence/review.py) rebuilds the three Markdown pages, key and self-contained scoring file. Python random seed 731 determines A/B order.
+- [score.py](competence/score.py) scores complete suffixes, including a leading space and final period. Batches of 32 sequences have right padding strictly after the scored inputs. The causal mask prevents attention to those later pads. Only target positions go through the vocabulary projection. We sum FP32 log probabilities. The notebook verifies row order, targets, margins, stimulus hashes and fixed-bias cancellation. Bootstrap seed 732. See the [frozen protocol](competence/PROTOCOL.md) and [exploratory supplement](competence/EXPLORATORY.md).
+- SHA-256 of prompts.tsv is `22c372676ae99c457acb0fc7a996640c67db210cb960e8619d8f3efcb3d2f25e`, pairs.tsv is `60985dfa2fc2eef0ca70d53d812c0b3c848d88606d32c0e37c3948ac0e106919` and comparison.tsv is `5dd4e90fe9c118194a6a2ad34115feba3a447117a7e97fdcc35285180e7e9971`.
+- The audit used Python 3.12.16, Torch 2.16.0+cpu, Transformers 4.57.3, BF16, three Torch threads per job, nine visible Xeon Platinum 8573C CPUs and 9.7 GiB RAM. No GPU. Generation and scoring overlapped in separate processes. Preserve the batch shapes when comparing BF16 runs. Tiny rounding changes can alter a greedy trajectory.
+
+Generation took 322 seconds on Gaperon and 439 seconds on Qwen. Turkish choice scoring took 107 and 208 seconds respectively. The additional English and French Gaperon scoring took 174 seconds. Timings include model loading and local verification, excluding downloads.
+
+Both generation smoke checks matched the direct greedy first tokens. All three likelihood runs matched independent full-forward cross-entropy on the toy cases with maximum absolute error zero. All 720 target sequences passed the token alignment checks. Smoke and full notebook executions completed six code cells each. The figure matched the saved PNG. The blind-page checks matched all 120 decoded texts and model assignments. A separate local DOM test checked navigation, rating entry, storage and JSON round-trip logic. The installed Chromium launcher lacked its executable, so browser rendering and native file dialogs were not verified.
+
 ## Recompute statistics and figures
 
 ```bash
