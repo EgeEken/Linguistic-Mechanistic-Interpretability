@@ -1,0 +1,23 @@
+# Follow-up decision record · 25 December 2026
+
+Freeze before fresh model inference. This supersedes no pilot choices. Development includes the original pilot, its selected heads and features, and a four-article dev smoke. No reselection. The authors' Gaperon checkpoint and block-8 SAE, tokenizer and FLORES-200 archive are unchanged. Only natural-language interventions.
+
+## Sample and primary claim
+
+Use follow_data.py, seed 413. Score 64 distinct devtest articles, excluding every dev URL, the pilot URLs, repeated exact 16-token context tails and six-token continuations. One adjacent sentence pair per article, BOS then 32 context tokens ending in token 13. Include earlier article text as needed. Score six tokens with teacher forcing. Keep tied first tokens (59 of 64 triples have distinct starts, checked without inference). Keep all articles, even poor predictions. Same language preference gate as pilot, mean G positive and positive for at least 60% per language. G compares a fixed first token in its matching context to its mean log probability in the other two aligned contexts. Report failed gates and restrict interpretation to passing languages. No claim about generation fluency.
+
+Primary outcome is positions 2–6 mean negative log likelihood (NLL) under joint zeros minus the mean under four layer-matched joint zero sets. Edit the period through the fifth subsequent input. Estimate Turkish minus English and Turkish minus French directly within article. Require both lower bounds above zero using two-sided 97.5% percentile intervals (Bonferroni family of two). Draw 10,000 bootstrap samples of article triplets with replacement, seed 415. All other analyses are secondary, report pointwise 95% intervals where useful. No selection or stopping by effect. Stop after these 64 articles. Correct implementation failures without changing endpoints.
+
+## Head tests
+
+Use L9H10, L11H12, L11H14 and L13H13 individually and jointly. Draw four disjoint comparison sets per article without replacement within layer excluding selected heads, seed 414. Share draws across languages and positions. Compare joint loss increase with the sum of singleton increases. For Turkish evaluate all 16 subsets on the same tokens, including the empty set. Average each head's incremental NLL over all 24 orderings (Shapley decomposition). These allocations describe this set and baseline, not unique mechanisms. Compare all-position zeros with period-only zeros for individual and joint interventions, and with subsequent-only joint zeros.
+
+Test non-boundary dependence with six-token windows predicted at input indices 20–25, BOS index 0. Keep incidental punctuation and separately examine non-punctuation inputs. Compare general vulnerability via random head zeros and random perturbations of the attention output matched to the norm of the clean selected contribution per layer and token. Report difficulty-controlled contrasts after matching on clean token loss. Check sensitivity to token frequency in FLORES dev, whitespace starts and token length. Treat these as observational controls. They do not identify effects of pretraining.
+
+## Sparse feature and recovery tests
+
+Measure features 18837 (TR), 21818 (EN) and 59286 (FR) at block 8. Report held-out one-vs-rest AUC at periods and activation by position. Compare the same contexts with comma and question mark endings and the previous position. Fold Turkish letters to ASCII, retokenize and compare with the original. Check added orthographic markers in non-Turkish text. These are exploratory distribution shifts.
+
+Remove 18837 alone by subtracting its active decoder contribution at the period while preserving reconstruction error. Measure first-token G, log probability, raw logit and later NLL. Compare to clean, equal-norm noise and other active SAE contributions matched on position and closest contribution norm. Report matching coverage. Contrast with removal at all six inputs and period removal of each other language feature. Validate identity operations.
+
+Under period removal record relative changes of downstream pre-projection head vectors. Restore clean period vectors for each selected head and all four together. Compare first-token recovery to same-layer control restores (individual and joint). Use Turkish contexts for rescue, including inactive cases. Require a clear upstream loss and positive excess joint rescue over matched heads for pathway evidence. A ratio is secondary and only meaningful for mean first-token loss above 0.1 nat. Do not equate any rescue with exclusive mediation. Keep head-, feature- and interaction-specific observations exploratory. All uncertainty conditions on the selected components and sampled controls.
