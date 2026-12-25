@@ -1,0 +1,61 @@
+id	type	context_a	context_b	ending_a	ending_b
+01	subject	Ben dün akşam eve geç	Sen dün akşam eve geç	döndüm.	döndün.
+02	subject	Siz sabah erkenden yola	Biz sabah erkenden yola	çıktınız.	çıktık.
+03	subject	Sen her gün burada	Ben her gün burada	çalışıyorsun.	çalışıyorum.
+04	subject	Biz geçen hafta bu filmi	Siz geçen hafta bu filmi	izledik.	izlediniz.
+05	subject	Ben bu sorunun cevabını	Biz bu sorunun cevabını	bilmiyorum.	bilmiyoruz.
+06	subject	Siz yarın toplantıya	Sen yarın toplantıya	katılacaksınız.	katılacaksın.
+07	subject	Biz bu yaz köye	Ben bu yaz köye	gideceğiz.	gideceğim.
+08	subject	Sen küçükken çok iyi	Siz küçükken çok iyi	yüzerdin.	yüzerdiniz.
+09	subject	Ben o sırada mutfakta	Siz o sırada mutfakta	yemek yapıyordum.	yemek yapıyordunuz.
+10	subject	Biz bu sabah otobüsü	Sen bu sabah otobüsü	kaçırdık.	kaçırdın.
+11	possessive	Bu benim ilk	Bu senin ilk	kitabım.	kitabın.
+12	possessive	Şu karşıdaki bina sizin	Şu karşıdaki bina bizim	okulunuz.	okulumuz.
+13	possessive	Bu senin eski	Bu benim eski	çantan.	çantam.
+14	possessive	Bu bizim yeni	Bu sizin yeni	evimiz.	eviniz.
+15	possessive	Bu benim en yakın	Bu bizim en yakın	arkadaşım.	arkadaşımız.
+16	possessive	Masadaki onun	Masadaki sizin	gözlüğü.	gözlüğünüz.
+17	possessive	Bu bizim son	Bu benim son	fırsatımız.	fırsatım.
+18	possessive	O kadın senin	O kadın onun	öğretmenin.	öğretmeni.
+19	possessive	Bu sizin en büyük	Bu senin en büyük	başarınız.	başarın.
+20	possessive	İşte bu benim	İşte bu onun	biletim.	bileti.
+21	case	O zamanlar sana	O zamanlar senden	güveniyordum.	şüpheleniyordum.
+22	case	Çocuk birden köpekten	Çocuk birden köpeğe	korktu.	yaklaştı.
+23	case	Dün akşam seni	Dün akşam sana	aradım.	telefon ettim.
+24	case	Biz o gün toplantıya	Biz o gün toplantıdan	katıldık.	ayrıldık.
+25	case	Genç oyuncu rakibini	Genç oyuncu rakibine	yendi.	yenildi.
+26	case	Yaşlı adam bankta otururken bizi	Yaşlı adam bankta otururken bize	izledi.	seslendi.
+27	case	Yeni müdür bu karara	Yeni müdür bu kararı	itiraz etti.	onayladı.
+28	case	Çocuklar o gürültüden	Çocuklar o gürültüye	rahatsız oldular.	alıştılar.
+29	case	Bir yıl sonra o şehre	Bir yıl sonra o şehri	taşındım.	terk ettim.
+30	case	Küçük çocuk oyuncağı	Küçük çocuk oyuncağa	kırdı.	dokundu.
+31	state	Defter önce masadaydı. Sonra onu çekmeceye koydum. Defter şimdi	Defter önce çekmecedeydi. Sonra onu masaya koydum. Defter şimdi	çekmecede.	masada.
+32	state	Sabah dükkân kapalıydı. Az önce sahibi gelip dükkânı açtı. Dükkân şu anda	Sabah dükkân açıktı. Az önce sahibi gelip dükkânı kapattı. Dükkân şu anda	açık.	kapalı.
+33	state	Toplantı salıdan cumaya alındı. Yeni toplantı günü	Toplantı cumadan salıya alındı. Yeni toplantı günü	cuma.	salı.
+34	state	Önce çay istemiştim ama siparişimi değiştirip kahve söyledim. Son tercihim	Önce kahve istemiştim ama siparişimi değiştirip çay söyledim. Son tercihim	kahveydi.	çaydı.
+35	state	Beyaz duvarı tamamen maviye boyadık. Duvarın şimdiki rengi	Mavi duvarı tamamen beyaza boyadık. Duvarın şimdiki rengi	mavi.	beyaz.
+36	state	Kırmızı takım ile mavi takım karşılaştı. İlk yarıda önde olan kırmızı takım maçı kaybetti. Kazanan	Kırmızı takım ile mavi takım karşılaştı. İlk yarıda önde olan mavi takım maçı kaybetti. Kazanan	mavi takım oldu.	kırmızı takım oldu.
+37	state	Şişe suyla doluydu. İçindeki suyun tamamını boşalttım. Şişe artık	Şişe boştu. Ağzına kadar su doldurdum. Şişe artık	boş.	dolu.
+38	state	Terazi önce beş kilo gösterdi. Ayarlanınca üç kilo gösterdi. Son ölçüm	Terazi önce üç kilo gösterdi. Ayarlanınca beş kilo gösterdi. Son ölçüm	üç kiloydu.	beş kiloydu.
+39	state	Odaya girdiğimde lamba yanıyordu. Düğmeye basıp ışığı söndürdüm. Lamba şimdi	Odaya girdiğimde lamba sönüktü. Düğmeye basıp ışığı yaktım. Lamba şimdi	sönük.	yanıyor.
+40	state	Adresim eskiden İzmir'deydi. Geçen ay Ankara'ya taşındım. Şimdi	Adresim eskiden Ankara'daydı. Geçen ay İzmir'e taşındım. Şimdi	Ankara'da yaşıyorum.	İzmir'de yaşıyorum.
+41	role	Elif, Derya'ya bir kitap hediye etti. Kitabı alan kişi	Derya, Elif'e bir kitap hediye etti. Kitabı alan kişi	Derya'ydı.	Elif'ti.
+42	role	Murat koşuda Can'ı geçti ve yarışı birinci bitirdi. Yarışın galibi	Can koşuda Murat'ı geçti ve yarışı birinci bitirdi. Yarışın galibi	Murat'tı.	Can'dı.
+43	role	Deniz, Aslı'yı telefonla aradı. Telefonu açan kişi	Aslı, Deniz'i telefonla aradı. Telefonu açan kişi	Aslı'ydı.	Deniz'di.
+44	role	Sarı kutuda kalemler, yeşil kutuda silgiler var. Kalemlerin bulunduğu kutu	Yeşil kutuda kalemler, sarı kutuda silgiler var. Kalemlerin bulunduğu kutu	sarı.	yeşil.
+45	role	Ece doktor, Selin ise avukat olarak çalışıyor. Bu iki kişiden hastaları muayene eden	Selin doktor, Ece ise avukat olarak çalışıyor. Bu iki kişiden hastaları muayene eden	Ece.	Selin.
+46	role	Anahtarı Ali'ye veren kişi Zeynep'ti. Anahtarı teslim alan	Anahtarı Zeynep'e veren kişi Ali'ydi. Anahtarı teslim alan	Ali'ydi.	Zeynep'ti.
+47	role	Bora piyano, Cem keman çalıyor. İkisi arasında tuşlu çalgı çalan	Cem piyano, Bora keman çalıyor. İkisi arasında tuşlu çalgı çalan	Bora.	Cem.
+48	role	Beyaz kedi siyah kediyi kovaladı. Kaçan kedi	Siyah kedi beyaz kediyi kovaladı. Kaçan kedi	siyahtı.	beyazdı.
+49	role	Oya, Nil'den daha uzun. İkisinden daha kısa olan	Nil, Oya'dan daha uzun. İkisinden daha kısa olan	Nil.	Oya.
+50	role	Ekmek pazardan, peynir bakkaldan alındı. Bakkaldan aldığımız ürün	Peynir pazardan, ekmek bakkaldan alındı. Bakkaldan aldığımız ürün	peynirdi.	ekmekti.
+51	event	Islak havluyu sıcak güneşin altında saatlerce bıraktım. Havlu sonunda	Kuru havluyu su dolu kovaya batırdım. Havlu sonunda	kurudu.	ıslandı.
+52	event	İçi su dolu kabı gece boyunca derin dondurucuda tuttum. Sabah kabın içinde	İçi buz dolu kabı gece boyunca sıcak odada tuttum. Sabah kabın içinde	buz vardı.	sıvı su vardı.
+53	event	Bisikletin lastiğine pompayla hava bastım. Bunun sonucunda lastik	Bisikletin lastiğinin sibobunu açıp bütün havayı çıkardım. Bunun sonucunda lastik	şişti.	indi.
+54	event	Çay çok sıcaktı. İçine birkaç buz küpü attım. Çayın sıcaklığı	Çay soğuktu. Onu ocakta birkaç dakika ısıttım. Çayın sıcaklığı	düştü.	yükseldi.
+55	event	Otobüs saat onda kalktı. Durağa on dakika erken geldim. Bu yüzden otobüsü	Otobüs saat onda kalktı. Durağa on dakika geç geldim. Bu yüzden otobüsü	yakaladım.	kaçırdım.
+56	event	Terazinin sol kefesine iki, sağ kefesine bir kilo koyduk. Daha ağır olan kefe	Terazinin sol kefesine bir, sağ kefesine iki kilo koyduk. Daha ağır olan kefe	soldaki.	sağdaki.
+57	event	Gündüz vakti odanın kalın perdelerini sonuna kadar açtım. Oda birden	Gündüz vakti odanın kalın perdelerini tamamen kapattım. Oda birden	aydınlandı.	karardı.
+58	event	Boş bir bardağa su eklemeye başladım. Bardaktaki suyun seviyesi	Dolu bir bardaktan pipetle su içmeye başladım. Bardaktaki suyun seviyesi	yükseldi.	alçaldı.
+59	event	Elimdeki paranın yarısını harcadım. Böylece elimdeki para	Elimdeki para kadar daha para kazandım. Böylece elimdeki para	azaldı.	arttı.
+60	event	Kütüphanedeki herkes aynı anda yüksek sesle konuşmaya başladı. İçerideki gürültü	Kütüphanedeki herkes aynı anda konuşmayı kesti. İçerideki gürültü	arttı.	azaldı.
