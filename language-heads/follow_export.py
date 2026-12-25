@@ -4,6 +4,7 @@ import csv
 import numpy as np
 
 from follow_cache import OUT, RUN, signature
+from follow_heads import read_batch
 
 
 def table(name, cols):
@@ -54,6 +55,12 @@ def export():
             z = result['features']
             for j, f in enumerate([21818,59286,18837]):
                 cols[f'z{f}'] = z[:, :, 32, j]
+            period = np.concatenate([read_batch(i)[0][:,:,1:32].numpy() == 13
+                                     for i in range((n+15)//16)])
+            active_tr = z[:,:,1:32,2] > 0
+            cols['earlier_periods'] = period.sum(2)
+            cols['earlier_hits'] = (active_tr & period).sum(2)
+            cols['other_hits'] = (active_tr & ~period).sum(2)
             active = (z > 0).mean(axis=0)
             table('profile', {'lang':np.repeat(['EN','FR','TR'],37), 'pos':np.tile(np.arange(1,38),3),
                               **{f'f{f}':active[:,1:,j] for j,f in enumerate([21818,59286,18837])}})

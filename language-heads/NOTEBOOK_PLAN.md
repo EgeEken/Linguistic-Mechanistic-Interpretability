@@ -1,61 +1,81 @@
-# Build the replication yourself
+# Which experiment deserves a hands-on notebook?
 
-Start with [Gaperon.ipynb](Gaperon.ipynb) to check the published pilot numbers. For your own notebook, put the inference **between** the data and analysis cells. Reproduce the fixed pilot before designing an independent test. Treat its 64 articles as seen.
+## Lead with the interaction, then test what it means
 
-## 1. Start with a prediction you can inspect
+**Recommended question.** Why does removing L11H12 barely change predictions on its own, yet substantially worsen Turkish prediction when L11H14 and L9H10 are unavailable?
 
-**Question.** Does changing context language alter the probability of a fixed token? A shared head set could route language cues, carry generally useful predictions, or suppress improbable alternatives. These explanations make different predictions about absolute token probabilities.
+The strongest starting point is the repeated prediction cost, particularly the block-11 pair. One revealing comparison is the same head removed first and last. The marginal Turkish cost of L11H12 rises from 0.051 to 0.447 nats/token. The joint result replicated on fresh articles. Choosing this pair after examining the subsets makes its ranking exploratory. Freeze it before collecting another sample.
 
-1. Load the [pinned checkpoint](RUN.md) and print the model configuration. Expect 16 blocks, 32 query heads, eight KV heads and 64 dimensions per query head. On an 8 GB GPU keep one BF16 model and a single dictionary. Start with two triplets and short sequences. Compute logits only at scored positions. Move saved slices to CPU. The pilot scripts are CPU-specific. In a CUDA notebook place inputs, controls and replacement tensors on the hook device and check BF16 support.
-2. Run the six [development prompts](preview.py) before viewing the averages. Hide condition labels when reviewing later interventions. Record language, repetition, grammar and consistency on separate axes. For a translation extension also provide the source and an independent reference to bilingual reviewers. Neither fluent French nor a large first-token effect ensures retained meaning.
-3. Rebuild [the sampler](passages.py). Print one complete article pair in three languages, then the actual windows with token IDs. Check that the last context token is 13, joining does not retokenize the prefix, and the next tokens differ. Show first-token strings, bytes per token and the retained fraction of each sentence. Audit truncation, named entities and translated sentence boundaries. Never reshuffle languages separately.
+Use the [executed follow-up](Followup.ipynb) to check numbers and [the run guide](RUN.md) to reproduce them. The steps below are a proposed investigation. There is no need to build the full presentation before checking the mechanism.
 
-**First plot.** For one article draw the 3×3 matrix of first-token log probabilities. Rows are context languages and columns are fixed targets. Plot the column-wise own-minus-other advantage for each article alongside the six-token loss. Look for cases where the Turkish column has a large context advantage and a low absolute probability. A token can be unlikely everywhere and especially unlikely outside Turkish.
+## 1. Make one prediction transparent
 
-## 2. Establish two baselines
+Pick a development article by ID before seeing effects. Print all three full contexts and the actual windows. Decode the first six target tokens in context. Label word starts, word fragments and punctuation. Show the difference in covered text at fixed token count.
 
-For article i and target t, compute the difference between log probability in the matching context and its average under the other two aligned contexts. Average over articles only after forming the contrast. Check the [frozen gate](PROTOCOL.md). If a language fails, retain its descriptive results and stop causal interpretation for that language.
+Draw a row for each of the six predictions. For the first row the final input is the period. For the second it is the first reference token. Every condition sees exactly the same reference tokens. Show the reference's logit, log probability, rank and five alternatives. A strong Turkish cue can coexist with poor Turkish generation. Review the [original qualitative examples](AUDIT.md) before discussing fluency.
 
-For local fit, pair consecutive sampled articles and swap six-token references **within** language. Score the same references in both conditions. Use teacher forcing and average all six losses including the first token. Exponentiate the aggregate for PPL. Graph the paired change. This comparison controls for broad language choice but remains sensitive to topic repetition, new sentence openers and lexical overlap. PPL per token depends on segmentation. Avoid ranking intrinsic language competence by raw PPL.
+**Plot.** Draw a 3 × 3 heatmap of the same three first tokens scored under each context. Form the own-minus-other log probability difference within each column. Then draw the six losses under clean and edited conditions. Keep the y-axes separate. A drop in the context contrast can come from *higher* probabilities under mismatching contexts.
 
-## 3. Reconstruct the head screen in cells
+## 2. Verify the intervention with a small tensor
 
-- Cache BOS and the 15 pre-period tokens. Feed the period separately. Start with a full forward pass at the same precision and inspect any cached-versus-full discrepancy. Compare identical-shape runs with and without a cloning hook. A no-op should be exact. Compare every edit with its same-shape baseline.
-- Install a forward **pre-hook** on each self_attn.o_proj. Reshape the trailing dimension into 32×64. Plot a single head's vector norms by context language. Verify concatenating the slices reproduces the unmodified projection. Editing a KV head would affect a group of query heads.
-- Freeze weights. Enable gradients on the period embedding. Retain the 16 concatenated tensors. For each target, sum its log probabilities on the two other-language rows, then call torch.autograd.grad on the retained tensors. Multiply each gradient by the target mean output minus the recipient activation. Sum over 64 coordinates and average across articles and recipients. This is the first Taylor term of the mean patch. It ignores nonlinear effects and head interactions.
-- Show a 16×32 heatmap per target with the same diverging color scale. Reproduce [the screen](results/screen.csv) and top-four Jaccards. Mark the paper's 1B L9H10 **after** ranking. It is an external point of comparison, not a selection constraint.
+Use the pinned Gaperon BF16 model and a batch of two triplets. The cloud scripts target CPU. On an 8 GB GPU, put model inputs, cached tensors, masks and intervention indices on the appropriate device. Move stored traces to CPU. Load the SAE only when needed. Check support for BF16 and report changes in precision separately.
 
-**Diagnostic for a future run.** On extra development articles compare predicted and exact single-head effects for top, middle and bottom ranks. Plot both against the diagonal. If the screen misses strong exact effects, budget direct patching on development before freezing a new shortlist.
+1. Find self_attn.o_proj on zero-based blocks 9, 11 and 13. Inspect the input shape. Split the trailing 2,048 coordinates into 32 query heads × 64 values. The eight shared key/value heads are different objects.
+2. Concatenate the slices and verify the projection is unchanged. Set one slice to zero. Compute its projected contribution independently using the corresponding columns of the projection matrix. Check that removing it subtracts this contribution up to numerical precision.
+3. Match shapes within each comparison. Test a no-op, reinsert the same vector, and swap future tokens while checking earlier predictions. Reproduce [the explicit mask checks](follow_checks.py).
+4. Start from full forward passes. Introduce [cached suffix replay](follow_cache.py) only after parity. Cache the post-block-8 residuals and the key/value entries strictly before the first edited position. Editing a head requires recomputing the rest of the block and every downstream state.
 
-## 4. Separate routing from general disruption
+## 3. Reproduce the smallest revealing factorial
 
-At the period, overwrite the pooled set with target means in each of six ordered directions. Repeat with matched heads and with recipient means on the pooled heads. Check the source and target axes explicitly. A transposed donor index can produce plausible aggregates. See [the slice tests](checks.py).
+Call the late-token loss with a set of heads absent $L(S)$. Let A be L11H12 and B be L11H14. Start with clean, A alone, B alone and A+B, each over all six prediction inputs. Then repeat with L9H10 absent. The raw comparison is
 
-For each target report three quantities together.
+$$I_{AB}(S)=L(S\cup\{A,B\})-L(S\cup\{A\})-L(S\cup\{B\})+L(S).$$
 
-- Absolute recovery in nats, relative to the unchanged recipient. If dividing by the available context gap, divide group means and suppress the ratio when the mean gap is near zero.
-- Excess recovery over layer-matched patches. This is the primary contrast. Reproduce [the figure](results/heads.png) and inspect the six directions before averaging.
-- Target-minus-source log odds change relative to recipient means. Separate a gain in the target from a fall in the source.
+Use $S$ empty and then containing L9H10. A positive value means the additional damage exceeds additivity **on the loss scale**. Replicate the same calculation with random head pairs in block 11 and a matched block-9 head. On new articles choose the pair and primary interaction contrast before inference.
 
-Then zero the same sets from the period through the fifth input token. Plot damage at the first prediction separately from positions 2–6. Compare the effect on the language gap with the effect on ordinary within-language prediction. A gap can shrink through raised alternatives even when the expected token changes little. A future generality test should include a task with weak language demands, matched for baseline loss, and many matched head sets per article.
+**Expected plot.** Put A on the x-axis (available or absent) and draw separate lines for B available and B absent. Parallel lines mean additive effects. Plot one panel per language and a second row with L9H10 removed. Bootstrap article-level second differences. Report paired TR–EN and TR–FR contrasts with a declared multiplicity correction.
 
-## 5. Connect sparse features to the intervention
+Recreate the [16-subset figure](followup/subsets.png) as a check. Average the marginal loss of each head over 24 possible removal orders. The sum of those allocations is algebraically fixed by the joint loss. The contrast between first and last is informative about context dependence.
 
-Read the Scope config first. Hook block 8 **after** the residual update, corresponding to hidden_states[9]. Subtract the decoder bias, apply the encoder and learned JumpReLU thresholds, then decode. Compute centered R² within language over the 16 context positions and again just at the period. Show mean active counts and the centered denominator. A negative R² means the sample mean reconstructs better.
+## 4. Find where non-additivity enters
 
-Reproduce feature selection by firing-rate contrast on discovery periods. Compare one-vs-rest AUC on evaluation periods. For removal, subtract the active decoder contributions from the original residual. This preserves the reconstruction error. Plot loss of context advantage against equal-norm noise and compare with [the SAE figure](results/sae.png). Report how often the intervention is exactly zero. Do not equate an AUC difference with a causal difference.
+This is the most useful new experiment. L11H12 and L11H14 read the same block input. They cannot directly use one another's outputs at that site.
 
-**Direction matters.** Every selected head lies downstream of block 8. Removing those heads cannot change an earlier readout. To ask whether the feature feeds the heads, next intervene in this order on fresh data.
+- At the block-11 attention output projection, check that the combined difference equals the sum of the two differences. This follows from linearity when their inputs match. A violation beyond rounding suggests a hook or indexing bug.
+- At each later residual site, compute the vector second difference of the four conditions. Plot its norm relative to the clean residual norm. Add post-attention, post-MLP and final-normalization checkpoints separately.
+- At the output, split NLL into the negative true-token logit and the log partition function. Take the same second difference of each. If the true-token logit effect is additive but NLL is not, competition from alternative tokens may explain the apparent interaction.
+- On development data, group high-probability alternatives into audited word continuations, language alternatives and unrelated tokens. Check whether damage concentrates on Turkish suffix fragments. A tokenizer split alone is not a morpheme label.
 
-1. Save clean block-8 states, each downstream head output and the target log probability.
-2. Remove one discovery-selected feature at a time. Compare the downstream change to equal-norm noise and to features matched for firing rate and decoder norm.
-3. While keeping the feature edit, restore clean selected-head outputs. Repeat on matched heads. Define rescue as the restored minus edited log probability, averaging before any normalization. Compare selected and matched rescue. Include an identity restore and check whether an effect exists to rescue.
-4. A selective rescue supports a pathway under these interventions. Alternative paths, off-distribution edits and compensation remain possible. A null result with a small upstream effect is inconclusive.
+**Decision.** If the interaction emerges at a particular downstream site, restore that site's clean contribution in the doubly edited run. Use matched sites and equal-norm controls. If the effect appears mainly in the output normalization, focus the notebook on how the measurement scale changes the mechanistic conclusion.
 
-## 6. Freeze the next study
+## 5. Separate language cues from ongoing prediction
 
-For the closest paper comparison, use complete sentences and a fresh article pool with new sources. Contrast single L9H10, single L11H14 and the frozen joint set. Keep a second stratum with shared first tokens for the context and NLL tests. Control position, punctuation, token frequency and script. Estimate uncertainty using article-level differences, keep swapped pairs together and resample head selection in a separate stability analysis. Predefine sample size using development variability and a smallest worthwhile effect.
+Use the earlier boundary-only, later-only and interior conditions. Add one-position pulses and draw a matrix with intervention position on one axis and subsequent prediction position on the other. Any influence backwards in time indicates a bug. A diagonal effect would suggest a fresh contribution at each token. A long tail would motivate tracing where the signal persists.
 
-For a closer LENS extension, compute the language centroid contrast at the same position, layer and checkpoint. Compare equal-norm edits along that direction, random orthogonal directions and SAE decoder directions. Measure downstream head changes and output rescue. A language probe can survive an intervention that alters prediction, and a direction orthogonal to the centroid can still carry language information.
+For fresh evaluation, compare whole sentences and token-aligned windows. Hold character span or word count fixed in a sensitivity analysis. Include natural non-period endings and repeated first tokens. Cross difficulty strata with language. Report how many matched examples remain. Compare matched head sets across the whole model before concluding that English and French have more redundant circuits. Small effects in these four heads could mean that other heads do the work.
 
-Keep triggered switching outside this notebook unless an authorized harmless fixture is supplied. In a separate fixture study, retain clean natural-language controls and independently evaluate source meaning, target language and generation quality. Do not infer a trigger mechanism from this pilot.
+## 6. Keep the SAE question separate
+
+**Question.** Does the readout identify Turkish consistently across positions, or does it respond to Turkish context at a specific punctuation token?
+
+Reproduce [the activation profile](followup/positions.png). Read the exact block-8 SAE configuration, compute the JumpReLU activations, and reproduce the period scores for all three selected features. At earlier positions, count period and non-period exposures separately. A high AUROC on one fixed token can coexist with near-zero activation elsewhere. Inspect real examples alongside the [short authored probes](follow_examples.py). Avoid labeling the feature from the most favorable examples.
+
+Next run a crossed design. Change the context language, ending punctuation and distance to BOS independently where feasible. Include natural questions, abbreviations, decimals and sentence endings. Test Turkish against other Latin-script languages with overlapping spelling conventions. Use translated sentences and unseen articles. Match token positions and monitor the length changes caused by transliteration.
+
+**Plots.** Use a token-by-token heatmap with readable text, separate frequency from active magnitude, and show paired 16- versus 32-token transitions. Compare AUROC with the fraction of all Turkish positions covered.
+
+For intervention, compute $x' = x-z_j W_{d,j}$ on the original residual. Compare true-token log probability to clean, noise of the same length and active-feature controls. Include reconstruction-only replacement as a diagnostic before interpreting any edit that replaces the full state. The original LENS study and the Gaperon pilot both found poor reconstruction at the readout site.
+
+## 7. Treat the recovery test as a limit on the story
+
+Removing 18837 changes the next Turkish prediction. Restoring the four heads does not reliably recover that change above controls. A plot of vector movement versus recovery makes this concrete. In particular, a large L9H10 vector change does not guarantee large recovery.
+
+Keep one direction of causation per experiment. Block 8 precedes every selected head. Restoring block-11 outputs cannot change what was already measured at block 8. To pursue a downstream path on a separate development split, screen residual and MLP sites for recovery, include no-op and equal-norm controls and freeze the site before testing. Do not select paths on the 64 completed evaluation articles.
+
+## 8. Decide what would change your conclusion
+
+- **Primary notebook direction** — Confirm the block-11 interaction and localize its source. If it disappears when the input unit or loss scale changes, present that dependence explicitly.
+- **Second direction** — Test the context and punctuation dependence of the SAE readout. A readout can be reliable within its narrow operating conditions.
+- **Defer a mediation claim** until a clean restoration improves the prespecified behavior above controls in an independent sample. Keep the published null result visible.
+
+Reuse the pilot and follow-up to debug code. For new evidence, exclude every URL already used, keep translations together, freeze the article count and checks before inference, and record failure cases. Estimate power from development article differences, including uncertainty in the variance. The same 64 articles cannot confirm the pair selected from their 16-subset table.
