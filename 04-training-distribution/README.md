@@ -1,5 +1,7 @@
 # Study 4: Training distribution and latent language
 
+> Original study 4. See [04-training-mixtures](../studies/04-training-mixtures/HANDOFF.md) for current work on `research`.
+
 ## Idea
 
 A lot of the previous research on the internal language of LLMs seems to indicate that English plays a special role in their intermediate layers. Is this just a product of the disproportionate amount of English data they are trained on? If we run the same experiments on a model trained specifically for Turkish, would we find a Turkish "pivot" instead?

@@ -1,5 +1,7 @@
 # Study 1: Cross-lingual logical reasoning
 
+> Original study 1. See [03-shared-inference](../studies/03-shared-inference/HANDOFF.md) for current work on `research`.
+
 ## Idea
 
 If we give a model the exact same logical problem in Turkish and English, does it internally do the same thing to arrive at the answer? There is already evidence for shared representations of concepts across languages, and for cross-lingual transfer of logical reasoning interventions. What i want to test here is whether intermediate information used in a specific inference can be directly transferred between languages, before the model has all the information needed to answer the question.

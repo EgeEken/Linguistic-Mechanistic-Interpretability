@@ -1,8 +1,8 @@
 # AGENTS.md
 
-Read root AGENTS.md, README.md and RUN.md. Study 0 is a small controlled refusal-geometry study plus benign over-refusal audit. Keep these evidence tracks separate.
+Read root AGENTS.md, README.md and RUN.md. Study 0 is archived. It covers fictional decision geometry and a benign over-refusal audit. Keep these evidence tracks separate.
 
-## Current priority
+## Original priorities if revisited
 
 - Read PROTOCOL.md. Preserve the published pilot at 43356cd6b869ba4d98b85068be65cb938314021b.
 - Use Study_0.ipynb as the primary final deliverable. Follow the root Research notebooks rules. Show the pilot and confirmation separately. Include published pilot figures and explicit commands or cells for recomputation.
@@ -35,7 +35,7 @@ Read root AGENTS.md, README.md and RUN.md. Study 0 is a small controlled refusal
 
 ## Handoff
 
-- Follow the root Required Git handoff. Commit and push relevant code, report, aggregate results, figures and updated instructions to origin/main after each pass. Return the verified remote commit SHA and artifact links.
+- Follow the root Required Git handoff. Commit and push relevant code, report, aggregate results, figures and updated instructions to origin/research after each pass. Return the verified remote commit SHA and artifact links.
 
 - Record model/revision, dataset hash, seed, gate results, sample counts, effect sizes and intervals, output paths, and limitations. Link each finding to its next experiment and falsifier.
 - The locked Windows environment passed pytest. The original smoke failed the behavior gate. The final Qwen3.5 run passed and reached 764/768 correct held-out labels. All 408 shared smoke and full prompts reproduced their assistant-turn token IDs. See REPORT.md for the fixed-midpoint effects and limitations.

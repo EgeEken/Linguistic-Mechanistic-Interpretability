@@ -1,5 +1,7 @@
 # Study 3: Natural language vs symbolic reasoning
 
+> Original study 3. See [03-shared-inference](../studies/03-shared-inference/HANDOFF.md) for current work on `research`.
+
 ## Idea
 
 If we find evidence for a shared representation of logic between languages in Study 1, it would be interesting to see if that representation extends to formal notation too. Does the model treat a logical problem given in symbols similarly to one given in natural language? We don't need to assume the model has an internal symbolic language to test this.

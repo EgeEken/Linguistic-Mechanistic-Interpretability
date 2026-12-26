@@ -1,6 +1,6 @@
 # AGENTS.md
 
-**Status: active, resumed 2026-12-24.** Reduced cloud smoke and primary pilot baselines complete. Both fail the 60% development gate and have zero eligible continuations. Read REPORT.md before further experiments.
+Original study 1. See [03-shared-inference](../studies/03-shared-inference/HANDOFF.md) for current work on `research`. Reduced cloud smoke and primary pilot baselines complete. Both fail the 60% development gate and have zero eligible continuations. Read REPORT.md before further experiments.
 
 Read root AGENTS.md, README.md and RUN.md. Study 1 owns the canonical logical dataset and shared patching runner. Maintain compatibility with Studies 2–4.
 
@@ -24,7 +24,7 @@ Read root AGENTS.md, README.md and RUN.md. Study 1 owns the canonical logical da
 
 ## Handoff
 
-- Follow the root Required Git handoff. Commit and push relevant code, report, aggregate results, figures and updated instructions to origin/main after each pass. Return the verified remote commit SHA and artifact links.
+- Follow the root Required Git handoff. Commit and push relevant code, report, aggregate results, figures and updated instructions to origin/research after each pass. Return the verified remote commit SHA and artifact links.
 
 - Record run ID, model revision, dataset hash, thresholds, runtime/VRAM, failed checks, artifact paths, measured effects and CIs.
 - Link each finding to next experiment and explicit falsifier. Update README only with verified findings. Keep raw outputs outside Git; commit concise result tables and figures at the end of each pass.

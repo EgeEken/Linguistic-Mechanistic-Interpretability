@@ -1,6 +1,6 @@
 # AGENTS.md
 
-**Status: backlog.** Do not start new implementation or experiments until the user explicitly resumes this study. Preserve the current pipeline and instructions.
+Original study 4. See [04-training-mixtures](../studies/04-training-mixtures/HANDOFF.md) for current work on `research`. Preserve the unrun pipeline below for reference.
 
 Read root AGENTS.md, README.md and RUN.md. This study has two separate evidence tiers: observational checkpoint comparison and controlled synthetic training. Never infer pretraining causality from the first.
 
@@ -24,7 +24,7 @@ Read root AGENTS.md, README.md and RUN.md. This study has two separate evidence 
 
 ## Handoff
 
-- Follow the root Required Git handoff. Commit and push relevant code, report, aggregate results, figures and updated instructions to origin/main after each pass. Return the verified remote commit SHA and artifact links.
+- Follow the root Required Git handoff. Commit and push relevant code, report, aggregate results, figures and updated instructions to origin/research after each pass. Return the verified remote commit SHA and artifact links.
 
 - Record model/lexicon hashes, eligible counts, target competence, raw/adjusted bias, CI, layer depth and confounds. For training record seed, ratio, steps, exact tokens, loss and coverage.
 - Link each contrast to output artifacts and explicit next experiment. Distinguish null, underpowered and invalid comparisons.

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Read root AGENTS.md, [README.md](README.md), [REPORT.md](REPORT.md), [RUN.md](RUN.md) and [PROTOCOL.md](PROTOCOL.md). Study LENS is active. The primary experimental deliverable is LENS.ipynb, not a large script framework.
+Read root AGENTS.md, [README.md](README.md), [REPORT.md](REPORT.md), [RUN.md](RUN.md) and [PROTOCOL.md](PROTOCOL.md). LENS is the reference notebook for the research branch. The primary experimental deliverable is LENS.ipynb, not a large script framework.
 
 - Pin the paper version and released code commit. Read the actual algorithm, source and dataset provenance.
 - Use Qwen3.5-2B and the existing model cache. Keep dependencies isolated from other studies.

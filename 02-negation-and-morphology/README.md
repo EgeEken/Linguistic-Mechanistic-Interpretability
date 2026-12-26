@@ -1,5 +1,7 @@
 # Study 2: Negation and morphology
 
+> Original study 2. See [01-case-and-roles](../studies/01-case-and-roles/HANDOFF.md) and [02-negation](../studies/02-negation/HANDOFF.md) for current work on `research`.
+
 ## Idea
 
 Negation is a fairly simple logical operation but the way it is expressed is quite different across these languages. For example:

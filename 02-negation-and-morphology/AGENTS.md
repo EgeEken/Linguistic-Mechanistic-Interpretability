@@ -1,6 +1,6 @@
 # AGENTS.md
 
-**Status: backlog.** Do not start new implementation or experiments until the user explicitly resumes this study. Preserve the current pipeline and instructions.
+Original study 2. See [01-case-and-roles](../studies/01-case-and-roles/HANDOFF.md) and [02-negation](../studies/02-negation/HANDOFF.md) for current work on `research`. Preserve the unrun pipeline below for reference.
 
 Read root AGENTS.md, README.md and RUN.md. Reuse Study 1 causal engine. Keep language/construction separate from model identity.
 
@@ -24,7 +24,7 @@ Read root AGENTS.md, README.md and RUN.md. Reuse Study 1 causal engine. Keep lan
 
 ## Handoff
 
-- Follow the root Required Git handoff. Commit and push relevant code, report, aggregate results, figures and updated instructions to origin/main after each pass. Return the verified remote commit SHA and artifact links.
+- Follow the root Required Git handoff. Commit and push relevant code, report, aggregate results, figures and updated instructions to origin/research after each pass. Return the verified remote commit SHA and artifact links.
 
 - Report task, construction, tokenizer offsets, model revision, sample counts, CIs, patch coverage and all controls. Link plots/CSV to specific hypothesis.
 - Record whether next step is better templates, more verbs, position refinement or component ablation. State expected effect and falsifier.
